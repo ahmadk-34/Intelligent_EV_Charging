@@ -25,9 +25,10 @@ delivering the requested energy by each departure and respecting the grid limit.
 
 ## Development status
 
-The repository currently contains the Python package scaffold and project
-documentation. Problem formulation is the next phase. Algorithm selection,
-simulator parameters, and performance comparisons are open research work.
+Phases 0 and 1 are complete. The [approved mathematical formulation](docs/MDP_FORMULATION.md)
+defines the daily scheduling objective, energy accounting, capacity constraints,
+and departure rules. Phase 2, implementation of the charging station simulator,
+is next. The tariff profile and session distributions remain open.
 See the [phase plan](docs/PROJECT_PLAN.md), [course requirements](docs/REQUIREMENTS.md),
 and [decision record](docs/DECISIONS.md).
 

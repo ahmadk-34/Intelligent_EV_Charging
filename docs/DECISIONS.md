@@ -17,15 +17,33 @@ and metrics so that a displayed electricity bill agrees with the evaluation.
 
 ## Open scientific decisions
 
-- In phase 1, agree on the time step, price information available at decision
-  time, arrival and departure assumptions, and how to assess unmet demand.
-- In phase 2, document the source or generation process for prices and vehicle
-  requests, including parameter units and how runs are seeded.
-- In phases 3–5, justify baseline and agent choices, the search budget, and
-  the split between training, validation, and final test scenarios.
-- In phase 6, define the statistical unit and uncertainty estimates before
-  interpreting test outcomes. Whether RL reduces cost at comparable service
-  and grid feasibility remains an open question.
+- Phase 2 will specify the synthetic tariff profile and the distributions of
+  arrivals, parking durations, battery capacities and energy demands.
+- The learning and tuning phases will choose state discretization and
+  aggregation, hyperparameter search ranges, and search budgets.
+- Comparable-service thresholds and final experimental protocols remain open,
+  including scenario splits, statistical units, and uncertainty estimates.
 
 For future decisions, record the phase, decision status, alternatives,
 rationale, and any evidence that would prompt reconsideration.
+
+## Approved Phase 1 mathematical decisions
+
+The team approved the following decisions at the Phase 1 checkpoint. The
+[mathematical formulation](MDP_FORMULATION.md) gives their equations and boundary cases.
+
+| Approved initial model | Justification |
+| --- | --- |
+| For 1, 2, 3 and 6 points use grid caps of 11, 11, 16.5 and 33 kW, respectively. | One point isolates vehicle physics. Larger stations expose allocation decisions under a binding shared limit. |
+| Retain discrete feasible-action constraints, action masking, and independent validation against requested power. Retain the target-capped grid-energy, battery-energy, SoC and remaining-demand equations. | Reserving requested power respects the grid cap. Billing actual grid input and counting battery gain separately accounts for losses. |
+| Deliver constant requested power until target or interval end. Record both instantaneous peak and interval-average draw. | A short top-up can draw the full command while averaging much less over a quarter-hour. |
+| Generate only within-day deadlines, allow delivery throughout the last eligible interval, and assess each departure shortage once after delivery. | The day closes with every admitted session accounted for, including departures at the terminal boundary. |
+| Retain the finite-horizon expected-return objective and reward of negative electricity cost minus weighted departure shortage. Start with configurable γ = 1.0 and λ = 5 CU per unfulfilled battery kWh. | Equal daily weighting preserves the total-cost interpretation. The shortage weight makes the service trade-off explicit. |
+
+## Supporting design proposals
+
+| Proposal | Alternative considered | Rationale |
+| --- | --- | --- |
+| Process departures before new arrivals, hold points until declared departure, and admit in an exogenous order. | Queue arrivals or release satisfied vehicles early. | Identical offer streams then give identical admissions across policies. Report rejected requests in all-offer metrics. |
+| Give all online policies the exact current station and known tariff schedule. | Expose the pre-sampled day or assume bins are Markov. | Realized future offers remain private. Aggregation can merge states with different feasible actions or rewards. |
+| Compare small cases to a discrete offline minimum-shortage schedule. | Treat all unmet demand as algorithm error. | Deadlines and capacity can make some demand impossible. A hindsight optimum measures attainable service with extra information. |

@@ -1,7 +1,8 @@
 # Development phases
 
-Phase 0 covers the current foundation. Phases 1–8 are planned work. Review each
-phase's evidence with the team before starting the next approved step.
+Phases 0 and 1 are complete. The [approved Phase 1 formulation](MDP_FORMULATION.md)
+and its worked cases provide the specification for Phase 2, charging station
+simulation. Phases 2–8 are planned work.
 
 | Phase | Work | Evidence for review |
 | --- | --- | --- |
