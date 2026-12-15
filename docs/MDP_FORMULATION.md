@@ -78,14 +78,14 @@ The cap reserves **requested** power for this interval. A partly filled battery 
 3. For each occupied point deliver grid energy $g_{i,t}=\min(a_i\Delta,e_{i,t}/\eta)$ and battery energy $b_{i,t}=\eta g_{i,t}$ (both kWh). Empty points contribute zero. Stored energy becomes $C_i x_{i,t}+b_{i,t}$, SoC becomes $x_i^+=x_{i,t}+b_{i,t}/C_i$, and demand becomes $e_i^+=e_{i,t}-b_{i,t}$. This includes an arrival above target with zero demand and unchanged SoC.
 4. Account for interval electricity cost $k_t=c_t\sum_i g_{i,t}$ in CU.
 5. At boundary $t+1$, remove every vehicle with $h_{i,t}=1$, logging its post-charge shortage. Let $u_t=\sum_{i:h_{i,t}=1} e_i^+$ over occupied points (battery kWh). Decrement the remaining interval count for each survivor. A satisfied vehicle still holds its point until its declared departure.
-6. For $t+1<H$, draw the next offered batch, including requested demand and deadlines for **all** offers. Proposed tie rule: use a fixed exogenous batch order and assign each arrival to the lowest-index free point. Record all overflow as rejected. At $H$ close the day after departures; generate no next-day arrivals.
+6. For $t+1<H$, draw the next offered batch, including requested demand and deadlines for **all** offers. Use the fixed exogenous batch order approved in Step 2.6 and assign each arrival to the lowest-index free point. Record all overflow as rejected. At $H$ close the day after departures; generate no next-day arrivals.
 7. Return $R_{t+1}$ and the next observation (terminal indicator at $H$). A vehicle admitted at $t+1$ first charges in that next interval.
 
 Formally, let $W_j$ be the ordered batch of vehicle attributes and departure boundaries offered at $j$, with conditional law $q_j$ independent of actions and past history given time under the initial proposal. Let $F(s,a,w)$ denote steps 3–7. For any measurable set of states $B$,
 
 $$p(B\mid s,a)=\int \mathbf1\{F(s,a,w)\in B\}\,q_{t+1}(dw).$$
 
-Use a fixed empty batch for $q_H$. Within a batch the attributes may be correlated. Admission applies after generation. Generate or replay the same offered stream for paired policies. Each offered session arriving at $j$ has integer $j<d\le H$; Phase 2 must define a day-conditioned duration law. Reject invalid scenario input with an overnight deadline before the run. Every admitted vehicle still present at $H-1$ receives its final interval and its residual is charged once at $H$.
+Use a fixed empty batch for $q_H$. Within a batch the attributes may be correlated. Admission applies after generation. Generate or replay the same offered stream for paired policies. Each offered session arriving at $j$ has integer $j<d\le H$. The [Phase 2 generator](DECISIONS.md#session-generation-and-replay) clips sampled stays at the day boundary. Reject invalid scenario input with an overnight deadline before the run. Every admitted vehicle still present at $H-1$ receives its final interval and its residual is charged once at $H$.
 
 ## 9. Reward and its incentives
 
@@ -171,10 +171,10 @@ Even one point has infinitely many possible exact states if capacity or initial 
 
 ## 16. Limitations and deferred decisions
 
-- Phase 2 must specify batch-count law by time; joint laws for capacity, arrival SoC, dwell/deadline and any vehicle power limits; within-batch correlations and order; and arrival-time rounding. Verify that generation conditions on the day boundary. The initial target is fixed.
-- Choose the tariff values and time bands, scenario families, and any variations known at decision time. Hidden regimes or correlated arrivals may require more state. Fixed efficiency, piecewise-constant power, no taper, no queue, and synthetic inputs limit real-station interpretation.
+- [Steps 2.4 and 2.5](DECISIONS.md#steps-24-and-25--synthetic-daily-inputs) specify synthetic development tariffs, time-conditioned independent Poisson batches, interval-start offers, vehicle draws, fixed target and clipped deadlines. These settings support verification. Final experimental profiles and scenario families remain open.
+- Hidden regimes or correlated arrivals may require more state. Fixed efficiency, piecewise-constant power, no taper, no queue, and synthetic inputs limit real-station interpretation.
 - For learning and tuning, choose state discretization and aggregation and the hyperparameter search ranges. The discount sensitivity examples in §10 are candidates. The initial $\gamma$ and $\lambda$ are approved independently of any later search.
-- For final evaluation, choose comparable-service thresholds, numerical tolerances, and the experimental protocol, including scenario splits and uncertainty estimates. The admission tie rule in §8 remains a proposal for simulation design.
+- For final evaluation, choose comparable-service thresholds, numerical tolerances, and the experimental protocol, including scenario splits and uncertainty estimates.
 
 ## 17. Academic references
 

@@ -152,6 +152,8 @@ activemq-data/
 # Environments
 .env
 .envrc
+.env.local
+.env.*.local
 .venv
 env/
 venv/
@@ -214,6 +216,14 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# Local credential files and private keys
+credentials.json
+secrets.json
+private.key
+private.pem
+id_rsa
+id_ed25519
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
@@ -227,3 +237,6 @@ __marimo__/
 
 # macOS files
 .DS_Store
+
+# Regenerable local simulator reports only
+/results/demonstrations/

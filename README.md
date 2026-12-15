@@ -25,12 +25,12 @@ delivering the requested energy by each departure and respecting the grid limit.
 
 ## Development status
 
-Phases 0 and 1 are complete. The [approved mathematical formulation](docs/MDP_FORMULATION.md)
-defines the daily scheduling objective, energy accounting, capacity constraints,
-and departure rules. Phase 2, implementation of the charging station simulator,
-is next. The tariff profile and session distributions remain open.
-See the [phase plan](docs/PROJECT_PLAN.md), [course requirements](docs/REQUIREMENTS.md),
-and [decision record](docs/DECISIONS.md).
+Phases 0–2 are complete. The project owner approved all ten Phase 2 steps.
+The simulator implements the [approved mathematical formulation](docs/MDP_FORMULATION.md)
+and supports synthetic inputs, a policy interface, recording and offline reports.
+Phase 3 (traditional baselines) has not started. Final research scenarios
+remain open. See the [phase plan and verification results](docs/PROJECT_PLAN.md),
+[course requirements](docs/REQUIREMENTS.md) and [decision record](docs/DECISIONS.md).
 
 ## Local setup
 
@@ -52,5 +52,21 @@ PYTHONPATH=src python -c "import ev_charging; print(ev_charging.__file__)"
 deactivate
 ```
 
-The scaffold uses the standard library. Keep the lecturer's reference PDFs
+The simulator uses the standard library. Keep the lecturer's reference PDFs
 local under `references/`. The working rules are in [AGENTS.md](AGENTS.md).
+
+## Reproduce a simulator demonstration
+
+Use a new or empty output directory. Open the resulting `report.html`
+directly in a browser. These commands use synthetic inputs and random
+feasible actions to verify the simulator.
+
+```sh
+PYTHONPATH=src .venv/bin/python -B -m ev_charging.demonstrate \
+  --chargers 6 --seed 42 --demand-multiplier 1 --action-seed 7 \
+  --output results/demonstrations/six_chargers_seed42
+```
+
+See the [demonstration guide](docs/SIMULATION_DEMONSTRATION.md) for all
+three scenarios, file schemas and interpretation. The [environment API](docs/ENVIRONMENT_INTERFACE.md)
+and [verification commands](tests/README.md) describe the underlying checks.

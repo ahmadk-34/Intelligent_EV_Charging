@@ -1,8 +1,38 @@
 # Development phases
 
-Phases 0 and 1 are complete. The [approved Phase 1 formulation](MDP_FORMULATION.md)
-and its worked cases provide the specification for Phase 2, charging station
-simulation. Phases 2–8 are planned work.
+Phases 0–2 are complete. The project owner approved all ten Phase 2 steps
+(2.1–2.10). Phase 3 has not started. Final scenario parameters and the
+evaluation protocol remain open.
+
+The [approved Phase 1 formulation](MDP_FORMULATION.md) and its worked cases
+provide the specification for Phase 2.
+Steps 2.1 and 2.2 implement validated configuration and single-vehicle charging
+physics with standard-library unit tests. Step 2.3 implements and tests the
+[deterministic one-point environment](DECISIONS.md) with supplied sessions
+and prices, action validation, metering, departure penalties, and replay.
+Steps 2.4 and 2.5 add [synthetic daily inputs](DECISIONS.md#steps-24-and-25--synthetic-daily-inputs).
+Tests cover tariff boundaries, seeded Poisson offers, and
+full-day one-point replay. A separate diagnostic compares daily counts
+with their theoretical distribution.
+
+Step 2.6 established the [shared station environment](DECISIONS.md#step-26--shared-station-environment).
+Verification covers joint action masks, simultaneous delivery,
+slot assignment, departure accounting and seeded replay at 1, 2, 3 and 6
+points.
+
+Steps 2.7 and 2.8 add the [policy interface](ENVIRONMENT_INTERFACE.md),
+stable action conversions and indexed execution. [Verification](../tests/README.md)
+covers lifecycle boundaries, seeded physical and accounting checks, paired
+admissions and timing diagnostics.
+
+Step 2.9 implements [simulation recording and offline reports](SIMULATION_DEMONSTRATION.md).
+Step 2.10 completed the technical review. All 91 automated tests passed.
+All 480 stress episodes (240 primary and 240 paired) passed invariant
+checks across 46,080 transitions, with zero admission mismatches.
+All 18 demonstration files reproduced byte for byte. The project owner
+visually inspected and accepted all three HTML reports in Safari. The
+six-charger report also passed independent Chromium inspection at desktop
+and mobile widths.
 
 | Phase | Work | Evidence for review |
 | --- | --- | --- |
