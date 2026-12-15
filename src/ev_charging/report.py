@@ -297,7 +297,7 @@ li{margin:6px 0}
 
 def render_report(
     day: Recording, summary: Summary, action_seed: int | None,
-    multiplier: float | None,
+    multiplier: float | None, *, policy_name: str | None = None,
 ) -> str:
     """Render a portable verification report without requesting other files."""
     cfg = day.config
@@ -309,6 +309,11 @@ def render_report(
               else f"Action seed {action_seed}")
     signal = ("Manual commands" if action_seed is None
               else "Uniform random feasible actions")
+    if policy_name:
+        label = escape(policy_name)
+        title = f"{label} · {title}"
+        source = ("Deterministic" if action_seed is None else source)
+        signal = f"Decisions from {label}"
     offered = summary["offered_requested_kwh"]
     demand = f"{multiplier:g}× demand" if multiplier is not None else "Manual"
     prices = [r.info.price_per_kwh for r in rows]

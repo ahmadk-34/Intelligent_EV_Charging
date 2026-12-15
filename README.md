@@ -25,11 +25,19 @@ delivering the requested energy by each departure and respecting the grid limit.
 
 ## Development status
 
-Phases 0–2 are complete. The project owner approved all ten Phase 2 steps.
+Phases 0–3 are complete. Phase 4 has not started.
 The simulator implements the [approved mathematical formulation](docs/MDP_FORMULATION.md)
 and supports synthetic inputs, a policy interface, recording and offline reports.
-Phase 3 (traditional baselines) has not started. Final research scenarios
-remain open. See the [phase plan and verification results](docs/PROJECT_PLAN.md),
+
+All ten Phase 3 steps are approved. The [six online policies](docs/BASELINE_POLICIES.md)
+and [offline optimization package](docs/OFFLINE_OPTIMIZATION.md) passed
+final technical verification. All 199 automated tests passed. The project
+owner gave visual acceptance for Phase 3. Four runs of the
+[exploratory baseline benchmark](docs/BASELINE_BENCHMARK.md) reproduced
+the same deterministic results across 240 development scenarios.
+Final research scenarios and comparable-service criteria remain open.
+
+See the [phase plan and verification results](docs/PROJECT_PLAN.md),
 [course requirements](docs/REQUIREMENTS.md) and [decision record](docs/DECISIONS.md).
 
 ## Local setup

@@ -9,7 +9,6 @@ from collections.abc import Iterator, Sequence
 from dataclasses import asdict, replace
 from itertools import chain
 from pathlib import Path
-from random import Random
 
 from ev_charging.config import SimulationConfig
 from ev_charging.environment.arrivals import ArrivalModel
@@ -19,6 +18,7 @@ from ev_charging.environment.station import (
     StationObservation,
 )
 from ev_charging.environment.tariffs import generate_prices
+from ev_charging.policies import RandomPolicy
 from ev_charging.recording import (
     Recording, checks, outcome, run_episode, summarize,
 )
@@ -26,18 +26,16 @@ from ev_charging.report import render_report
 
 
 class VerificationInputs:
-    """Sample legal IDs uniformly with an independent, repeatable RNG."""
+    """Keep the original callable interface for verification runs."""
 
     def __init__(self, seed: int) -> None:
-        self._rng = Random(seed)
+        self._policy = RandomPolicy(seed)
 
     def __call__(
         self, state: StationObservation, public: PublicStationInfo,
     ) -> int:
         """Select from the public action order using only the current mask."""
-        return self._rng.choice([
-            i for i in range(len(public.action_space)) if state.action_mask[i]
-        ])
+        return self._policy.select_action(state, public)
 
 
 def _revision() -> dict[str, str | bool | None]:
@@ -148,7 +146,7 @@ def _csv(
 
 def export(
     day: Recording, output: Path, *, action_seed: int | None = None,
-    model: ArrivalModel | None = None,
+    model: ArrivalModel | None = None, policy_name: str | None = None,
 ) -> None:
     """Write a verification trace into a new or empty results directory."""
     if output.exists() and any(output.iterdir()):
@@ -163,7 +161,7 @@ def export(
         "config": asdict(day.config),
         "python": platform.python_version(), "git": _revision(),
         "action_seed": action_seed,
-        "selector": (
+        "selector": policy_name or (
             "Uniform legal permanent ID via random.Random.choice"
             if action_seed is not None else "Manual verification commands"
         ),
@@ -182,7 +180,8 @@ def export(
         ),
     }
     html = render_report(day, summary, action_seed,
-                         model.demand_multiplier if model else None)
+                         model.demand_multiplier if model else None,
+                         policy_name=policy_name)
     output.mkdir(parents=True, exist_ok=True)
     for name, values in (("metadata", metadata), ("summary", summary)):
         with (output / f"{name}.json").open("x", encoding="utf-8") as stream:

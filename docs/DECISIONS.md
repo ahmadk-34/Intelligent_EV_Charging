@@ -448,7 +448,152 @@ cause this particular constraint.
 For later baseline comparisons, report this individual lower bound
 separately from observed deficits. The extra 13.0625 kWh for EV-15
 cannot be called avoidable station-wide without checking competing
-requests. A future [offline comparison](MDP_FORMULATION.md#13-evaluation-metrics-and-feasibility-reference)
-should preserve admissions, deadlines, power levels and shared capacity
-and establish a joint minimum shortage before attributing a gap to
-scheduling. Report rejected demand separately.
+requests. The [offline comparison](OFFLINE_OPTIMIZATION.md#what-the-certificates-establish)
+preserves admissions, deadlines, power levels and shared capacity and
+establishes the station-wide minimum shortage. Attribution to specific
+vehicles requires checking their allocations. Report rejected demand separately.
+
+## Steps 3.1 and 3.2 — online policy contract and random baseline
+
+Approved. See the [policy guide](BASELINE_POLICIES.md)
+for the mathematical rule, reference cases and development measurements.
+
+- A structural `SchedulingPolicy` protocol describes reset and selection.
+  This lets deterministic and stochastic policies use the same driver
+  without a base-class hierarchy or a training API.
+- The caller owns episode boundaries. It creates or resets the policy
+  and passes its bound decision method to the existing recorder. The
+  policy owns only its seed and private stream. Keep all hidden inputs
+  with the driver. The current public fields suffice for random choice.
+- Use one uniform draw over the ascending feasible permanent IDs on
+  every live step. Sampling per slot can violate the shared capacity,
+  and skipping singleton draws changes later seeded choices.
+- Keep `VerificationInputs` as a callable adapter to `RandomPolicy`.
+  This preserves existing demonstration callers and avoids two samplers.
+  The Phase 2 traces retain their original role as verification data.
+  A matched evaluation protocol and scientific comparisons remain open.
+
+## Steps 3.3 and 3.4 — deterministic online allocation
+
+Approved. See the [objectives and development
+checks](BASELINE_POLICIES.md#deterministic-policies).
+
+- Share mask validation across policies. Predict target-capped useful
+  battery gains from public fields. A high request can be partly unused.
+  Only the station executes transitions and independently enforces limits.
+- Immediate Charging favors balanced gains on an interval throughput tie.
+  This proposed secondary objective has no episode-level fairness guarantee.
+  FCFS ranks useful gains by observed arrival and then admission order.
+  Both minimize reserved power on a remaining tie, then permanent ID.
+- Keep the observation schema unchanged. FCFS observes every boundary.
+  Fixed stays reveal when an occupant leaves, even when its slot is
+  immediately reused. Early release, changing deadlines or skipped
+  observations would require revisiting this choice.
+- Keep the original export defaults. Optional policy labels distinguish
+  the three development reports without classifying deterministic decisions
+  as manual inputs. Keep local bundles under the existing demonstration
+  ignore rule and use a fresh directory for each run.
+- Estimate a lower bound from each admitted vehicle's discrete power limit.
+  Only a later joint analysis can account for competing requests. No
+  offline solution or scientific performance ranking is inferred.
+
+## Steps 3.5 and 3.6 — deadline-aware allocation
+
+Approved. The [policy guide](BASELINE_POLICIES.md#deadline-aware-policies)
+records definitions, reference calculations, development results and limitations.
+
+- Share lexicographic gain scoring across FCFS, EDF and LST. Each policy
+  supplies its own slot order. Only FCFS needs arrival history. Recheck
+  previous IDs and meters whenever the common scoring function changes.
+- EDF orders by remaining intervals. Slot order breaks deadline ties as
+  an engineering choice. Discrete joint commands and partial charging
+  limit comparisons with classical scheduling models.
+- LST uses the largest feasible power per slot under the current mask.
+  Any individually feasible request can be paired with idle elsewhere.
+  Continuous hours preserve partial-interval flexibility. Use exact
+  computed slack, remaining intervals and slot as a transitive sort key.
+  Keep the existing relative tolerance for action scores separately.
+- Keep negative slack and recompute it every boundary. Exclude unchargeable
+  occupants only from LST priority. Monitor their normal service records.
+  Analyze urgency after recording, outside policy inputs.
+- Use separate development outputs and both Random and Immediate as
+  reference columns. Energy, cost, completion and physical bounds answer
+  different questions. Scenario splits and final comparisons remain open.
+
+## Step 3.7 — price-aware scheduling
+
+Approved. See the [objective and evidence](BASELINE_POLICIES.md#price-aware-scheduling).
+
+- Publish the configured shortage penalty as one trailing public field.
+  A default preserves existing constructors. Passing the full configuration
+  would expose the scenario seed. A constant would misprice custom cases.
+- Reuse LST's discrete maximum, public feasible commands, useful battery
+  gains and deterministic score comparison. Leave station dynamics,
+  admission and rewards unchanged.
+- Price the current command exactly and sort future tariffs once per active
+  slot per decision. Independent continuous allocations make the estimate
+  easy to verify and avoid an optimization dependency. They can overbook
+  future capacity. Keep that failure visible in Case J and the development
+  traces. Recompute each step without reserving future power.
+- Measure actual consumption by price after recording. Separate service,
+  cost and reward across matched cases. The comparable-service criterion
+  and final evaluation remain open.
+
+## Step 3.8 — privileged offline references
+
+Approved. See [derivations, certificates and measured
+gaps](OFFLINE_OPTIMIZATION.md).
+
+- Extract fixed slots through an idle station replay. Copy immutable
+  session inputs and keep all hindsight information in evaluation code.
+- Solve two rational flow problems. Shared delivered energy gives a
+  stronger physical bound when individual limits miss contention. It can
+  still overstate delivery under discrete power reservations.
+- Check primal feasibility and residual optimality independently. Use
+  round-trip decimal inputs and reconcile every selected schedule with
+  the unchanged floating-point station. Fail closed on disagreement.
+- Construct separate feasible projections. Preserve the best of those
+  two and the six online traces for each objective before examining
+  exact schedules. Record any improvement from exact search separately.
+- Bound discrete dynamic programming by station size, horizon, states
+  and transitions. Exact equality between a bound and a verified discrete
+  schedule can establish optimality without running that search.
+- Optimize undiscounted economics and service separately. Break exact
+  delivery ties by lower bill. Completion and matched-service optimization
+  remain separate questions. No final evaluation threshold was selected.
+
+## Step 3.9 — exploratory development benchmark
+
+Approved. The [frozen study design](BASELINE_BENCHMARK.md)
+uses a separate policy seed stream, prespecified examples and bounded
+search eligibility. These are development choices.
+
+- Retain empty days, all stochastic trials and exact incumbent provenance.
+  Use scenario means to avoid overweighting days with three Random runs.
+  Keep pooled ratios and within-day variation separately.
+- Compare paired days within families. The same seed identifiers recur
+  across families, so raw counts across settings are descriptive only.
+- Track exact certificates separately by objective. A feasible improvement
+  proves a loss even with open bounds. An unresolved tie never earns a hit.
+- Reuse the station, recorder, original optimization checks and daily
+  reports. Time an additional independent flow audit without changing
+  the solver. Keep the benchmark dashboard local and separate from the GUI.
+- Preserve primary and repeat runs in different ignored directories.
+  Performance on these days cannot set a final comparable-service threshold.
+
+## Step 3.10 — final technical review
+
+Approved. Final technical verification passed and the project owner
+provided visual acceptance. All ten Phase 3 steps are approved.
+Phase 3 implementation is complete. Phase 4 has not started.
+
+- Reject floating-point certificate fields before computing flow balances.
+  A manually supplied 1 plus 1e−20 rounded to 1 and previously passed
+  conservation. Exact solver outputs already meet the stricter check.
+  Changing a tolerance would still permit some inexact certificates.
+- Preserve the original 240-day analysis. Report the 229 nonempty days
+  as a [separate sensitivity check](BASELINE_BENCHMARK.md#empty-day-sensitivity)
+  because an empty day matches both optima for every policy.
+- Average unrounded daily shortage differences before rounding the
+  reported result. Preserve all prior evidence and compare fresh runs
+  with both original runs, including every executable schedule.

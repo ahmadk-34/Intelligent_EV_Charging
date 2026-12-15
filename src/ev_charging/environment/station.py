@@ -16,7 +16,7 @@ COMPLETION_TOLERANCE_KWH = 1e-12
 
 @dataclass(frozen=True, slots=True)
 class PublicStationInfo:
-    """Fixed policy inputs, including all published CU/grid-kWh prices."""
+    """Published settings, with shortage priced per unmet battery kWh."""
 
     prices_per_kwh: tuple[float, ...]
     action_space: tuple[JointAction, ...]
@@ -24,6 +24,7 @@ class PublicStationInfo:
     charging_efficiency: float
     charger_power_limit_kw: float
     grid_capacity_kw: float
+    shortage_penalty: float = SimulationConfig().shortage_penalty
 
 
 @dataclass(frozen=True, slots=True)
@@ -168,6 +169,7 @@ class ChargingStationEnv:
             charging_efficiency=config.charging_efficiency,
             charger_power_limit_kw=config.charger_power_limit_kw,
             grid_capacity_kw=config.grid_capacity_kw,
+            shortage_penalty=config.shortage_penalty,
         )
         self.reset()
 

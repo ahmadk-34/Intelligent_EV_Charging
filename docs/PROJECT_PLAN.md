@@ -1,8 +1,8 @@
 # Development phases
 
-Phases 0–2 are complete. The project owner approved all ten Phase 2 steps
-(2.1–2.10). Phase 3 has not started. Final scenario parameters and the
-evaluation protocol remain open.
+Phases 0–3 are complete. The project owner approved all ten Phase 2 steps
+(2.1–2.10) and all ten Phase 3 steps (3.1–3.10). Phase 4 has not started.
+Final scenario parameters and the evaluation protocol remain open.
 
 The [approved Phase 1 formulation](MDP_FORMULATION.md) and its worked cases
 provide the specification for Phase 2.
@@ -33,6 +33,49 @@ All 18 demonstration files reproduced byte for byte. The project owner
 visually inspected and accepted all three HTML reports in Safari. The
 six-charger report also passed independent Chromium inspection at desktop
 and mobile widths.
+
+### Phase 3 completion
+
+Steps 3.1 and 3.2 are approved. The
+[scheduling contract and random feasible policy](BASELINE_POLICIES.md)
+use the Phase 2 observations, permanent action indices and recorder.
+The five development days check replay and constraint handling.
+Steps 3.3 and 3.4 are approved. The
+[deterministic policies](BASELINE_POLICIES.md#deterministic-policies)
+allocate power by immediate battery gain or arrival priority. A preliminary
+paired replay checks service, cost, physical bounds and runtime.
+
+Steps 3.5 and 3.6 are approved. The
+[deadline-aware policies](BASELINE_POLICIES.md#deadline-aware-policies)
+prioritize either earliest departure or least continuous slack.
+Five-policy development runs check matched admissions, service, cost
+and changing urgency.
+
+Step 3.7 is approved. The
+[price-aware policy](BASELINE_POLICIES.md#price-aware-scheduling)
+estimates future costs separately for each connected vehicle. The
+[six-policy replay](BASELINE_POLICIES.md#six-policy-development-replay)
+checks tariff use, service and shared-capacity conflicts.
+
+Step 3.8 is approved. The
+[privileged offline references](OFFLINE_OPTIMIZATION.md) bound and verify
+economic cost and maximum delivery separately.
+
+Step 3.9 is approved. The [development benchmark](BASELINE_BENCHMARK.md)
+evaluated 240 scenarios across 12 families. All 1,920 online episodes
+and 184,320 online transitions passed verification. All 480 continuous
+flow optimizations were certified and all 480 executable offline
+projections passed replay. Discrete optimality remains unresolved on
+121 days for cost and 29 days for maximum delivery.
+
+Step 3.10 is approved. All six online policies and the offline optimization
+package passed final technical verification. All 199 tests passed,
+including the flow certificate regression. The two original runs and
+both [review runs](BASELINE_BENCHMARK.md#final-technical-verification)
+produced identical deterministic scientific results. The project owner
+provided visual acceptance. Phase 3 implementation is complete.
+
+### Roadmap
 
 | Phase | Work | Evidence for review |
 | --- | --- | --- |

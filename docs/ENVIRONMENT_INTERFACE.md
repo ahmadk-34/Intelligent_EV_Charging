@@ -88,9 +88,12 @@ without reviewing the information model first.
 
 The other public fields are `action_space`, `step_hours`,
 `charging_efficiency`, `charger_power_limit_kw` and `grid_capacity_kw`.
-The number of slots and schedule length determine the station size and
-horizon. Only public physical inputs and genuinely published tariffs belong
-here. Never encode future vehicle realizations in public fields.
+Step 3.7 also publishes `shortage_penalty` in CU per unmet battery kWh.
+This fixed objective coefficient lets every policy price residual demand.
+The station passes the configured value explicitly. The trailing field
+defaults to the simulation default for legacy six-argument constructors.
+The number of slots and schedule length determine station size and horizon.
+Never encode future vehicle realizations in public fields.
 
 Keep the environment, its bound methods, `config` (contains the seed),
 offer list, generation and evaluation RNGs, IDs, diagnostics, service

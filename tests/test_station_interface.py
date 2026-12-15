@@ -112,7 +112,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual({f.name for f in fields(a.public_info)}, {
             "prices_per_kwh", "action_space", "step_hours",
             "charging_efficiency", "charger_power_limit_kw",
-            "grid_capacity_kw",
+            "grid_capacity_kw", "shortage_penalty",
         })
         with self.assertRaises(FrozenInstanceError):
             a.public_info.step_hours = 99
@@ -177,6 +177,7 @@ class LifecycleTests(unittest.TestCase):
         for price, weight in ((0, 5), (1, 0), (0, 0)):
             cfg = replace(TWO, shortage_penalty=weight)
             env = ChargingStationEnv(cfg, [session("A")], [price] * 2)
+            self.assertEqual(env.public_info.shortage_penalty, weight)
             env.step_index(6)
             _, reward, done, info = env.step_index(0)
             self.assertTrue(done)
