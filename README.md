@@ -25,7 +25,8 @@ delivering the requested energy by each departure and respecting the grid limit.
 
 ## Development status
 
-Phases 0–3 are complete. Phase 4 has not started.
+Phases 0–3 are complete. Phase 4 is complete and awaiting the
+project owner's checkpoint approval. Phase 5 has not started.
 The simulator implements the [approved mathematical formulation](docs/MDP_FORMULATION.md)
 and supports synthetic inputs, a policy interface, recording and offline reports.
 
@@ -36,6 +37,44 @@ owner gave visual acceptance for Phase 3. Four runs of the
 [exploratory baseline benchmark](docs/BASELINE_BENCHMARK.md) reproduced
 the same deterministic results across 240 development scenarios.
 Final research scenarios and comparable-service criteria remain open.
+
+Step 4.1 is approved as a provisional [one-charger representation](docs/TABULAR_REPRESENTATION.md).
+Step 4.2 is approved. Its [sparse table and masked policy](docs/TABULAR_REPRESENTATION.md#step-42-action-values-and-masked-selection)
+support action selection without learning.
+[Step 4.3](docs/TABULAR_REPRESENTATION.md#step-43-masked-q-learning)
+is approved for one-step masked Q-learning.
+[Step 4.4](docs/TABULAR_REPRESENTATION.md#step-44-masked-sarsa) is
+approved for masked SARSA. [Step 4.5](docs/TRAINING.md) is approved for
+shared training, frozen evaluation and JSON policy export. Both agents'
+frozen returns declined across the three development checks.
+
+[Step 4.6](docs/TABULAR_RESULTS.md) passed scientific review and the
+project owner's Safari inspection. The [one-charger study](docs/TABULAR_STUDY.md)
+found partial recovery with longer training. Both selected settings
+use coarser states. They served about 40% of offered energy on nominal
+confirmation days. The final test remains unused. Open the local
+`results/demonstrations/tabular_step46/report.html` after generation
+to inspect every configuration and its saved fits.
+
+[Step 4.7 results and reproduction instructions](docs/COMPARISON_RESULTS.md)
+are ready for review. On 288 new matched one-charger days **neither
+frozen learner outperformed any deterministic baseline at any load**.
+Both beat uniform Random. Their lower bills relative to Price-Aware
+coincided with materially lower service, and no pair met the service
+margin. See the [locked protocol](docs/COMPARISON_PROTOCOL.md) and local
+`results/demonstrations/tabular_step47_verified/report.html`.
+
+Step 4.8 completed the final Phase 4 verification. All 307 tests pass,
+the 288-day replay is byte-identical, all 48 manifest source digests and
+10 frozen policy digests match, and the five scenario pools are pairwise
+disjoint. The 256 project-wide final-test IDs remain unused and are
+reserved for Phase 6. The ±2 point comparable-service margin is kept as
+the historical Phase 4 value and must be calibrated before, never after,
+the final held-out evaluation. Read the
+[Phase 4 summary](docs/PHASE4_SUMMARY.md) first: it collects the
+achievements, the negative results and the six caveats that bound every
+number, including that one charger leaves little economic headroom and
+that the 0.5× and 3× conditions are off-distribution transfer.
 
 See the [phase plan and verification results](docs/PROJECT_PLAN.md),
 [course requirements](docs/REQUIREMENTS.md) and [decision record](docs/DECISIONS.md).
@@ -62,6 +101,17 @@ deactivate
 
 The simulator uses the standard library. Keep the lecturer's reference PDFs
 local under `references/`. The working rules are in [AGENTS.md](AGENTS.md).
+
+## Reproduce the tabular development check
+
+Use a fresh output name under the ignored `results/demonstrations/`
+directory. The [training guide](docs/TRAINING.md) explains the settings,
+metrics, diagnostic curves and saved policy format.
+
+```sh
+PYTHONPATH=src .venv/bin/python -B -m unittest discover -s tests -v
+PYTHONPATH=src .venv/bin/python -B tests/check_training.py --name tabular_step45_replay
+```
 
 ## Reproduce a simulator demonstration
 

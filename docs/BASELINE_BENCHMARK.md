@@ -656,4 +656,4 @@ public interface, keep training and tuning seeds separate, and predeclare
 new evaluation days, stochastic repetitions, comparable-service criteria
 and budgets. Reuse the manifest, paired statistics, accounting and
 offline checks. No held-out scenarios were generated here. Phase 3
-implementation is complete. Phase 4 has not started.
+implementation was complete at that checkpoint, before Phase 4 began.

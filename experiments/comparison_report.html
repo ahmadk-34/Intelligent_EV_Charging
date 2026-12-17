@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cost of missed charges · EV scheduling comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#152f3c;font:16px/1.54 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102f3d;color:white;border-top:5px solid #57d7bd;padding:42px 0 34px}
+.wrap,main{width:min(1210px,94%);margin:auto}h1,h2,h3{line-height:1.16;letter-spacing:-.035em;margin:12px 0}
+h1{font-size:clamp(34px,5vw,60px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p{max-width:88ch;margin:9px 0}header p{color:#d9e7ed;max-width:79ch;font-size:17px}
+.tag{letter-spacing:.135em;font-size:12px;font-weight:750;color:#04685f;text-transform:uppercase}
+header .tag{color:#80e5d2}nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{justify-content:start;gap:22px;flex-wrap:nowrap;white-space:nowrap;overflow:auto;font-size:14px}
+nav a{text-decoration:none}a,summary{color:#006b63;font-weight:600;text-underline-offset:4px}a:hover{text-decoration:underline}
+.controls{background:white;position:sticky;top:0;z-index:5;padding:12px 0;border-bottom:1px solid #d5e0df}
+button,select{border:1px solid #abc0c5;padding:9px 13px;border-radius:8px;background:white;color:#173745;font:600 14px system-ui;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{color:white;background:#076962;border-color:#076962}
+section{margin:32px 0 42px;scroll-margin:90px}
+.grid,.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));margin-top:20px}
+.panel,.card{padding:clamp(14px,2vw,24px);background:white;border:1px solid #dae4e3;border-radius:14px;min-width:0;margin:10px 0}
+.card{margin:0;padding:17px 20px}.card b{display:block;font-size:32px;letter-spacing:-.045em}
+small,.note{color:#526b77;font-size:14px}.hint{background:#e1f2ef;padding:15px 18px;border-left:4px solid #04847a;margin-top:16px}
+.alert{background:#fff0e3;border-color:#b45612}.scroll{overflow:auto;margin:14px 0 6px}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid #e4ebeb;padding:9px 11px}th{background:#edf3f3;color:#465e69;font-size:12px}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left;background:#f5f9f9;font-weight:650}
+tr:hover td{background:#e8f7f3}svg{width:100%;display:block;min-width:450px}
+svg text{font:13px system-ui;fill:#3a5460}.chart{font-size:13px}.dot{display:inline-block;border-radius:50%;width:10px;height:10px;margin-right:7px}
+label,summary{font-size:14px;font-weight:600;cursor:pointer;max-width:100%}details{margin:16px 0}
+input{width:100%;accent-color:#04766e}footer{padding:10px 0 40px;color:#496471}
+@media(max-width:850px){.controls{position:static}nav{width:100%}.grid{gap:0}.cards{gap:8px;grid-template-columns:1fr 1fr}.card{padding:10px}.card b{font-size:25px}header{padding:25px 0}section{margin:24px 0}td:first-child{max-width:145px;white-space:normal}}
+@media(max-width:550px){#forest svg,#scatter svg{min-width:0}#loads button{padding:8px}#loads{display:flex;flex-wrap:wrap;gap:4px}.cards{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="tag">Intelligent EV charging &nbsp; / &nbsp; Phase 4.7 &nbsp; / &nbsp; Matched comparison</div>
+<h1>The cost of missed charges</h1>
+<p>Neither learner outperformed any deterministic baseline at any load. Both beat uniform Random. They paid less for electricity than Price-Aware only by completing far fewer admitted sessions, and no pair met the service margin.</p>
+</div></header>
+<div class="controls"><div class="wrap flex">
+<nav><a href="#caveats">Caveats</a><a href="#overview">Overview</a><a href="#pairs">Paired results</a><a href="#limits">Hindsight</a><a href="#day">Day replay</a><a href="#compute">Runtime</a><a href="#design">Methods</a></nav>
+<div role="group" aria-label="Demand multiplier" id="loads"><button>0.5× Light</button> <button>1× Nominal</button> <button>3× Heavy</button></div>
+</div></div>
+<main>
+<noscript>Enable JavaScript to view the interactive results. The local analysis.json contains every numerical estimate.</noscript>
+<section id="caveats"><div class="tag">Read this first</div>
+<h2>Six caveats that bound every number below</h2>
+<div class="panel alert">
+<h3>1 &nbsp; No reinforcement-learning advantage was found</h3>
+<p>Neither Q-learning nor SARSA outperformed any deterministic baseline at any load. Both beat only uniform Random. This is a negative result and it is reported as one.</p>
+<h3>2 &nbsp; One charger leaves little economic headroom</h3>
+<p>Price-Aware already attains the certified minimum penalized cost on 285 of 288 days, and Immediate attains certified maximum delivery on all 288. The one-point configuration offers a learner very little to win.</p>
+<h3>3 &nbsp; Four baselines are one behavior</h3>
+<p>Immediate, FCFS, EDF and LST issued identical command sequences on all 288 days. With a single point there is never a choice of which vehicle to prioritize, so these four rows are not four independent comparators.</p>
+<h3>4 &nbsp; The Q-learning initial value came from an inconclusive near-tie</h3>
+<p>In Step 4.6 an initial value of 0 beat −25 by 0.34 CU/day across five confirmation blocks, with interval [−4.36, 5.03]. The prespecified reward criterion resolved the tie deterministically. The choice was <em>not</em> randomized, and the evidence did not separate the two settings.</p>
+<h3>5 &nbsp; The 0.5× and 3× columns are off-distribution transfer</h3>
+<p>Every training episode used nominal demand. The light and heavy conditions measure how a nominal-trained table generalizes to arrival rates it never saw, not in-distribution performance.</p>
+<h3>6 &nbsp; Multi-charger contention motivates further work but is not evidence</h3>
+<p>Competition for shared grid capacity is where a learned scheduler could plausibly matter, because priority between vehicles becomes a real decision. Nothing measured here establishes that reinforcement learning would win there.</p>
+</div></section>
+<section id="overview">
+<div class="flex"><div class="tag" id="condition"></div><small>1 charger · 11 kW · 15-minute decisions · 5 fits per learner</small></div>
+<div id="cards" class="cards" aria-live="polite"></div>
+<div class="grid">
+<div class="panel"><h3>Daily reward</h3><small>Mean and 95% interval · CU/day · higher is better</small><div id="forest"></div>
+<small>Each day has equal weight. The cost of missing one admitted battery kWh is 5 CU.</small></div>
+<div class="panel"><div class="flex"><h3>Bill versus service</h3>
+<select id="service" aria-label="Service metric"><option value="admitted_fulfillment">Admitted energy</option><option value="admitted_completion_rate">Admitted completion</option><option value="all_offer_fulfillment">Offered energy</option><option value="all_offer_completion_rate">Offered completion</option></select></div>
+<small>Lower bill to the left · higher pooled service toward the top</small><div id="scatter"></div>
+<small>Immediate, FCFS, EDF and LST issued identical commands on all 288 days. Only one vehicle can charge at a time.</small></div>
+</div>
+<div class="panel"><h3>Economics and service</h3><div id="economics"></div>
+<small>Daily means except pooled percentages and cost per delivered battery kWh. Each energy or completion pair shows admitted / all offered. Rejections contribute zero delivery.</small>
+<details><summary>Daily distributions, sample sizes and physical accounting</summary>
+<p><label>Measure <select id="measure"></select></label></p><div id="distribution"></div>
+<small>Daily summaries average repetitions before computing the mean, median and sample SD across days. Pooled ratios instead divide total quantities. A dash indicates an undefined or inapplicable result.</small></details>
+</div></section>
+<section id="pairs"><div class="tag">02 &nbsp; Matched inference</div><h2>What changes on the same days?</h2>
+<div class="panel">
+<div class="flex"><div><label>Policy A &nbsp;<select id="left"></select></label> &nbsp; <label>Reference B &nbsp;<select id="right"></select></label></div>
+<button id="swap">Swap direction ⇄</button></div>
+<div id="contrast"></div>
+<small>A − B in original units or percentage points (pp). Relative change divides by |B|. Intervals use the same sampled days and paired training blocks across methods.</small>
+<div class="hint" id="verdict" aria-live="polite"></div>
+<h3 id="pairedTitle"></h3><div id="pairedChart"></div>
+<details><summary>All 28 reward comparisons</summary><div id="allpairs"></div></details></div></section>
+<section id="limits"><div class="tag">03 &nbsp; Privileged information</div><h2>How much loss was avoidable?</h2>
+<p>Hindsight can inspect every future offer and deadline. It solves the penalized-cost and maximum-delivery problems separately. A fractional schedule supplies a bound until an executable match or an exact discrete search proves optimality.</p>
+<div class="panel" id="proof"></div></section>
+<section id="day"><div class="tag">04 &nbsp; Recorded simulation</div>
+<h2>Follow one charging day</h2><p id="example"></p>
+<div class="panel"><div class="flex"><label>Trace &nbsp;<select id="trace"></select></label><span id="daystats"></span></div>
+<div id="timeline"></div><label for="step">Move through the 96 decisions</label>
+<input id="step" type="range" min="0" max="95" value="0"><div id="reading" class="hint"></div>
+<div id="sessions"></div></div>
+<p class="note">The default trace uses the first repetition. Hindsight entries show executable projections or proven discrete schedules where available. Average kW can fall below the command when a target is reached mid-interval.</p>
+</section>
+<section id="compute"><div class="tag">05 &nbsp; Computation</div><h2>Policy calls and table coverage</h2>
+<div class="panel" id="timing"></div>
+<div class="panel" id="fits"></div></section>
+<section id="design"><div class="tag">06 &nbsp; Study notes</div><h2>Reading the evidence</h2>
+<div class="grid"><div class="panel"><h3>Controlled comparison</h3>
+<p>Independent scenario blocks 40000–40095, 40096–40191 and 40192–40287 cover light, nominal and heavy arrivals. Each policy sees the same public tariff and realized station inputs within a day. All empty days remain in totals. Undefined service rates remain missing.</p>
+<p>One 11 kW point with 95% efficiency, fixed admissions, commands of 0, 5.5 or 11 kW and γ = 1. The bill uses grid energy. Reward negates the bill plus 5 CU per unmet admitted battery kWh.</p>
+<p>Use five Random repetitions, one run per deterministic policy and all five paired confirmation blocks per learner. Both use coarse bins and α = 0.5. Q-learning used linear ε from 0.6 to 0.1 and initial 0. SARSA used constant ε of 0.3 and initial −25 CU. Evaluation uses greedy feasible choices with seeded ties and no updates.</p>
+<p><strong>All training used nominal demand.</strong> The 0.5× and 3× conditions are therefore off-distribution transfer evaluations. The Q-learning initial value was settled by the prespecified reward criterion over a 0.34 CU/day difference whose interval [−4.36, 5.03] contains zero. That choice was deterministic, not randomized.</p>
+</div><div class="panel"><h3>What the intervals mean</h3>
+<p>For each of 5,000 draws, resample 96 matched days and five training blocks independently with replacement. Keep the same blocks across sampled days and the same day draws across all methods. Five Random trials are averaged within each day. Recompute pooled ratios on every draw.</p>
+<p>Pointwise 95% percentile intervals reflect day variability and the empirical spread of the five training blocks. They omit prior selection uncertainty and multiplicity adjustment. Five fits give limited tail information. Resampling both axes can overweight interaction noise.</p>
+<p>No pair met both the service-equivalence rule and the lower-bill criterion. The Q-learning minus SARSA reward interval crosses zero at each load. This one-point synthetic study cannot establish a general ranking or performance under grid contention. The project-wide final test remains unused.</p>
+<p>Only the four identical work-conserving policies ever qualified as comparable in service, which is an artifact of their shared behavior rather than evidence. Multi-charger contention is the motivated next setting, but nothing here predicts the outcome there.</p>
+</div></div>
+<div class="panel"><h3>Local research records</h3><p id="machine"></p>
+<p><a href="manifest.json">Manifest and assignments</a> · <a href="days.jsonl.gz">Recorded days</a> · <a href="analysis.json">Estimates</a> · <a href="timing.json">Timing data</a> · <a href="complete.json">Checksums</a></p></div></section>
+<footer>Intelligent Electric Vehicle Charging · Reinforcement Learning · Dr. Teddy Lazebnik</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
+const names=Object.keys(data.loads[0].methods),R='cumulative_reward',B='electricity_cost',G='battery_gain_kwh';
+const titles={cumulative_reward:'Reward · CU/day',electricity_cost:'Bill · CU/day',battery_gain_kwh:'Battery · kWh/day',unmet_kwh:'Shortage · kWh/day',admitted_fulfillment:'Admitted energy · pp',admitted_completion_rate:'Admitted completion · pp',all_offer_fulfillment:'Offered energy · pp',all_offer_completion_rate:'Offered completion · pp'};
+const color=n=>({'Q-learning':'#00796f','SARSA':'#b35214','Price-Aware':'#5654b2','Random':'#7b8894'}[n]||'#25485d');
+const fmt=(v,d=2)=>v==null?'—':v.toFixed(d).replace('-','−');
+const pct=v=>v==null?'—':fmt(v*100,1)+'%';
+const ci=(c,m=1)=>c.low==null?'—':'['+fmt(c.low*m)+', '+fmt(c.high*m)+']';
+const dot=n=>'<i class="dot" style="background:'+color(n)+'"></i>'+n;
+const table=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.split('|').map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const opts=names=>names.map(n=>'<option>'+n+'</option>').join('');
+const line=(x,y,u,v,c='#d6e0e3',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const txt=(x,y,s,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>';
+const point=(x,y,c,s)=>'<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+c+'"><title>'+s+'</title></circle>';
+const svg=(w,h,s,title)=>'<div class="scroll"><svg role="img" aria-label="'+title+'" viewBox="0 0 '+w+' '+h+'">'+s+'</svg></div>';
+let d;
+function overview(){
+ const n=d.methods;
+ $('condition').textContent=d.load+'× arrivals · 96 matched days · '+d.empty+' empty days';
+ $('cards').innerHTML=['Price-Aware','Immediate','Q-learning','SARSA'].map(k=>'<div class="card"><strong>'+dot(k)+'</strong><b>'+fmt(n[k][R].mean)+'</b><small>CU/day · '+pct(n[k].admitted_completion_rate.pooled)+' of admissions completed</small></div>').join('');
+ const lo=Math.floor(Math.min(...names.map(k=>n[k][R].interval.low))/10)*10;
+ const x=v=>110+322*(v-lo)/(-lo);
+ let s='';
+ for(let j=0;j<=4;j++){
+  const v=lo*(1-j/4);
+  s+=line(x(v),10,x(v),262)+txt(x(v),283,fmt(v,0));
+ }
+ names.forEach((k,i)=>{
+  const z=n[k][R],c=z.interval,y=23+i*32;
+  s+=txt(97,y+5,k,'end')+line(x(c.low),y,x(c.high),y,color(k),3)+point(x(z.mean),y,color(k),k+' '+ci(c))+txt(501,y+5,fmt(z.mean),'end');
+ });
+ $('forest').innerHTML=svg(510,300,s,'Daily reward intervals');
+ $('economics').innerHTML=table('Policy|Reward CU|Bill CU|Penalized CU|Grid kWh|Battery kWh|Short kWh|Energy %|Complete %|CU/kWh',names.map(k=>{
+  const m=n[k];return [dot(k),...[R,B,'objective_cu','grid_energy_kwh',G,'unmet_kwh'].map(t=>fmt(m[t].mean)),pct(m.admitted_fulfillment.pooled)+' / '+pct(m.all_offer_fulfillment.pooled),pct(m.admitted_completion_rate.pooled)+' / '+pct(m.all_offer_completion_rate.pooled),fmt(m.cost_per_battery_kwh.pooled,3)];
+ }));
+ scatter();distribution();
+}
+function scatter(){
+ const metric=$('service').value,keys=['Random','Immediate','Price-Aware','Q-learning','SARSA'];
+ const bills=keys.map(k=>d.methods[k][B].mean),values=keys.map(k=>d.methods[k][metric].pooled*100);
+ const left=Math.floor(Math.min(...bills))-1,right=Math.ceil(Math.max(...bills))+1;
+ const low=Math.max(0,Math.floor(Math.min(...values))-3),high=Math.ceil(Math.max(...values))+4;
+ const x=v=>58+(v-left)*410/(right-left),y=v=>239-(v-low)*206/(high-low);
+ let s='';
+ for(let j=0;j<=4;j++){
+  const u=left+j*(right-left)/4,v=low+j*(high-low)/4;
+  s+=line(58,y(v),468,y(v))+txt(50,y(v)+4,fmt(v,1)+'%','end')+txt(x(u),262,fmt(u,1));
+ }
+ keys.forEach((k,i)=>{
+  const u=x(bills[i]),v=y(values[i]);
+  const offset=k==='SARSA'||k==='Immediate'?23:-12;
+  s+=point(u,v,color(k),k+' · '+fmt(bills[i])+' CU · '+fmt(values[i])+'%')+txt(u,v+offset,k,u>410?'end':u<115?'start':'middle');
+ });
+ $('scatter').innerHTML=svg(510,300,s+txt(263,289,'Mean bill · CU/day'),'Bill versus pooled service');
+}
+function distribution(){
+ const k=$('measure').value;
+ $('distribution').innerHTML=table('Policy|Valid days|Undefined|Mean|Median|SD|Pooled|95% interval',names.map(name=>{
+ const z=d.methods[name][k];return [dot(name),z.valid,z.undefined,fmt(z.mean,4),fmt(z.median,4),fmt(z.sd,4),fmt(z.pooled,4),z.interval?ci(z.interval):'—'];
+ }))+'<small>Rates are fractions. Intervals refer to pooled rates or mean daily amounts where calculated.</small>';
+}
+function compare(){
+ const a=$('left').value,b=$('right').value;
+ const rows=d.pairs.filter(p=>p.right===b);
+ const limit=Math.ceil(Math.max(...rows.flatMap(p=>[Math.abs(p.metrics[R].low),Math.abs(p.metrics[R].high)]))/10)*10;
+ const x=v=>445+v*300/limit;
+ let chart=line(445,5,445,210,'#83969c',1.5);
+ rows.forEach((p,i)=>{
+  const z=p.metrics[R],y=17+29*i;
+  chart+=txt(115,y+4,p.left,'end')+line(x(z.low),y,x(z.high),y,color(p.left),3)+point(x(z.delta),y,color(p.left),ci(z))+txt(758,y+4,fmt(z.delta)+' '+ci(z),'start');
+ });
+ for(let j=-2;j<=2;j++)chart+=txt(x(j*limit/2),232,fmt(j*limit/2,0));
+ $('pairedTitle').textContent='Mean daily reward difference from '+b+' · CU/day';
+ $('pairedChart').innerHTML=svg(952,245,chart,'Paired reward differences')+'<small>Points to the right of zero favor the named method. Lines show paired 95% intervals.</small>';
+ const pair=d.pairs.find(p=>p.left===a&&p.right===b);
+ if(!pair){$('contrast').textContent='Choose two different policies.';$('verdict').hidden=true;return}
+ $('verdict').hidden=false;
+ $('contrast').innerHTML=table('Endpoint|A − B|95% interval|Relative change',Object.entries(pair.metrics).map(([k,z])=>{
+  const m=titles[k].endsWith('pp')?100:1;
+  return [titles[k],fmt(z.delta*m),ci(z,m),fmt(z.relative_pct)+'%'];
+ }));
+ $('verdict').className='hint'+(pair.service==='Deficit'?' alert':'');
+ $('verdict').innerHTML='<strong>'+pair.service+' · '+(pair.lower_bill?'Supported lower bill':'Lower bill at comparable service unproven')+'</strong><br>Both admitted service intervals must fit within ±2 percentage points, and the entire bill interval must be negative. This study-specific tolerance has no customer calibration.';
+}
+function paired(){
+ compare();
+ $('allpairs').innerHTML=table('A|B|Δ reward CU/day|95% interval|Δ bill CU/day|Service of A',d.pairs.filter(p=>names.indexOf(p.left)>names.indexOf(p.right)).map(p=>[p.left,p.right,fmt(p.metrics[R].delta),ci(p.metrics[R]),fmt(p.metrics[B].delta),p.service]));
+}
+function proof(){
+ const o=d.offline;
+ $('proof').innerHTML=table('Objective|Bound mean|Proven mean¹|Equality|Exact search|Unresolved',[
+ ['Min. penalized CU',fmt(o.economic_lower_cu,4),fmt(o.economic.optimum.mean,4),o.economic.statuses.equality||0,o.economic.statuses.exact_search||0,o.economic.unresolved],
+ ['Max. battery kWh',fmt(o.energy_upper_kwh,4),fmt(o.energy.optimum.mean,4),o.energy.statuses.equality||0,o.energy.statuses.exact_search||0,o.energy.unresolved]])+
+ '<small>¹ Proven mean includes only certified days. The continuous relaxation bounds cost from below and delivery from above. Proof counts are days.</small>'+
+ table('Policy|Reward gap · CU/day|Matches / 96|Delivery gap · kWh/day|Matches / 96',names.map(k=>{
+  const m=d.methods[k],mch=d.matches[k];
+  return [dot(k),fmt(m.economic_regret_cu.mean,4),mch.economic,fmt(m.energy_regret_kwh.mean,4),mch.energy];
+ }))+'<small>Zero gap means a match. A day counts as a match only if every repetition matched exactly. The physical minimum shortage averaged '+fmt(o.individual_min_shortage_kwh)+' kWh/day. All days in this run were certified for both objectives.</small>'+
+ '<details><summary>Daily bounds and discrete proofs</summary>'+table('Seed|Cost lower|Cost optimum|Proof|Energy upper|Max. energy|Proof|DP states',d.bounds.map(r=>[r.scenario_seed,fmt(r.economic_lower_cu,4),fmt(r.economic_optimum_cu,4),r.economic_status,fmt(r.energy_upper_kwh,4),fmt(r.energy_optimum_kwh,4),r.energy_status,r.states]))+'</details>';
+}
+const clock=t=>String(Math.floor(t/4)).padStart(2,'0')+':'+String(t%4*15).padStart(2,'0');
+function example(){
+ const e=d.example;
+ $('example').textContent='Seed '+e.case.seed+' · '+fmt(e.bounds.admitted_kwh)+' kWh requested by admitted vehicles. This day was closest to the median positive admitted demand at this load.';
+ $('trace').innerHTML=Object.entries(e.traces).map(([k,r])=>{
+ const label=r.method?(r.method+(r.fit?' · fit '+r.fit:r.policy_seed?' · stream '+r.policy_seed:'')):(k.startsWith('exact_')?'Proven discrete · '+k.slice(6):'Offline projection · '+k);
+ return '<option value="'+k+'">'+label+'</option>';
+ }).join('');
+ $('trace').value='Q-learning-105';
+ $('step').value=e.offers.find(v=>v.slot!==null)?.arrival||0;
+ replay();
+}
+function replay(){
+ const r=d.example.traces[$('trace').value],m=r.metrics,t=Number($('step').value);
+ $('daystats').textContent='Reward '+fmt(m[R])+' CU · bill '+fmt(m[B])+' CU · unmet '+fmt(m.unmet_kwh,3)+' kWh';
+ let s='',x=i=>50+i*9;
+ for(let i=0;i<96;i++){
+  const h=r.power[i]*11;
+  s+='<rect x="'+x(i)+'" y="'+(152-h)+'" width="8.5" height="'+h+'" fill="#04776d"><title>'+clock(i)+' · '+fmt(r.power[i])+' kW</title></rect>';
+  s+=line(x(i),235-data.prices[i]*43,x(i+1),235-data.prices[i]*43,'#b35214',3);
+ }
+ for(let i=0;i<=96;i+=12)s+=txt(x(i),262,clock(i))+line(x(i),152,x(i),157);
+ s+=line(x(t)+4,17,x(t)+4,240,'#172a41',2)+line(50,152,914,152)+txt(41,37,'11','end')+txt(41,154,'0','end')+txt(41,187,'1.2','end')+txt(41,226,'0.3','end');
+ $('timeline').innerHTML='<small>Average grid power (teal, kW) and tariff (orange, CU per grid kWh)</small>'+svg(947,276,s,'Metered interval power and tariff');
+ const car=r.sessions.find(v=>v.slot!==null&&v.arrival_step<=t&&v.departure_step>t);
+ $('reading').textContent=clock(t)+'–'+clock(t+1)+' · '+(car?car.vehicle_id:'Empty')+' · command '+r.actions[t]*5.5+' kW · average '+fmt(r.power[t])+' kW · tariff '+fmt(data.prices[t])+' CU/kWh · interval bill '+fmt(r.power[t]*.25*data.prices[t])+' CU';
+ $('sessions').innerHTML=table('Session|Arrival|Departure|Demand kWh|Delivery kWh|Unmet kWh|Outcome',r.sessions.map(v=>[v.vehicle_id,clock(v.arrival_step),clock(v.departure_step),fmt(v.requested_kwh,3),fmt(v.delivered_kwh,3),fmt(v.unmet_kwh,3),v.slot===null?'Rejected':v.unmet_kwh<=1e-12?'Complete':'Incomplete']));
+}
+function timing(){
+ $('timing').innerHTML=table('Policy|Mean µs/action|Median|SD|Mean peak kW|Mean interval peak kW|Violations',names.map(n=>{
+ const m=d.methods[n],t=m.selection_us_step;
+ return [dot(n),fmt(t.mean,3),fmt(t.median,3),fmt(t.sd,3),fmt(m.peak_instantaneous_kw.mean),fmt(m.peak_average_kw.mean),m.capacity_violations.mean*96];
+ }))+'<small>Time inside public selection calls, including mask handling. No dedicated warm-up. Timings exclude simulation and verification and vary with system load.</small>'+
+ table('Learner|Decisions|Unseen states|Unseen chosen pairs|Rate',Object.entries(d.coverage).flatMap(([k,c])=>['active','idle'].map(g=>[k+(g==='active'?' · multiple actions':' · idle only'),c[g],c[g+'_state'],c[g+'_pair'],fmt(c[g+'_pair']/c[g]*100,3)+'%'])));
+ $('fits').innerHTML='<h3>Mean daily reward by training block</h3>'+table('Learner|Block 1|Block 2|Block 3|Block 4|Block 5|Fit SD',Object.entries(d.fits).map(([n,rows])=>{
+ const values=rows.map(r=>r[R]),mean=d.methods[n][R].mean;
+ return [dot(n),...values.map(v=>fmt(v)),fmt(Math.sqrt(values.reduce((s,v)=>s+(v-mean)**2,0)/4))];
+ }))+'<small>Blocks pair Q-learning fits 105–109 with SARSA fits 110–114 on the same evaluation days. Coverage uses positive training visits.</small>';
+}
+function change(i){
+ d=data.loads[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ overview();paired();proof();example();timing();
+}
+const buttons=Array.from($('loads').querySelectorAll('button'));
+buttons.forEach((b,i)=>b.onclick=()=>change(i));
+$('measure').innerHTML=Object.keys(data.loads[0].methods.Random).map(k=>'<option value="'+k+'">'+k.replaceAll('_',' ')+'</option>').join('');
+$('measure').value=R;
+$('left').innerHTML=$('right').innerHTML=opts(names);
+$('left').value='Q-learning';$('right').value='Price-Aware';
+$('measure').onchange=distribution;$('service').onchange=scatter;
+$('left').onchange=$('right').onchange=compare;
+$('swap').onclick=()=>{const v=$('left').value;$('left').value=$('right').value;$('right').value=v;compare()};
+$('step').oninput=$('trace').onchange=replay;
+$('machine').textContent='Python '+data.python+' · '+data.machine+' · '+fmt(data.seconds)+' s for the study run including checks · 5,760 online episodes · 552,960 decisions · zero learning updates.';
+change(1);
+</script>
+</body></html>

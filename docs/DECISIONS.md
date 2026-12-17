@@ -19,8 +19,8 @@ and metrics so that a displayed electricity bill agrees with the evaluation.
 
 - Steps 2.4 and 2.5 supply proposed synthetic defaults. The tariff and vehicle
   distributions to use for scientific comparisons remain open.
-- The learning and tuning phases will choose state discretization and
-  aggregation, hyperparameter search ranges, and search budgets.
+- Step 4.1 supplies a provisional partition. The final representation,
+  hyperparameter search ranges and search budgets remain open.
 - Comparable-service thresholds and final experimental protocols remain open,
   including scenario splits, statistical units, and uncertainty estimates.
 
@@ -585,7 +585,7 @@ search eligibility. These are development choices.
 
 Approved. Final technical verification passed and the project owner
 provided visual acceptance. All ten Phase 3 steps are approved.
-Phase 3 implementation is complete. Phase 4 has not started.
+Phase 3 implementation was complete at this checkpoint, before Phase 4.
 
 - Reject floating-point certificate fields before computing flow balances.
   A manually supplied 1 plus 1e−20 rounded to 1 and previously passed
@@ -597,3 +597,224 @@ Phase 3 implementation is complete. Phase 4 has not started.
 - Average unrounded daily shortage differences before rounding the
   reported result. Preserve all prior evidence and compare fresh runs
   with both original runs, including every executable schedule.
+
+## Step 4.1 — provisional tabular representation
+
+Approved for experimental use. See the [mathematical foundations](TABULAR_REPRESENTATION.md)
+for the partition, examples, lecture pages and size calculations.
+
+- Use the one-point station and its public records to preserve the baseline
+  information boundary. Keep the simulator and scalar wrapper unchanged.
+- Start with exact interval time. An hour-based clock shares observations
+  but hides time to a tariff change. Keep a configurable current price band.
+- Bin battery kWh and remaining intervals. Retain the exact largest legal
+  level and compute urgency before aggregation. Binning SoC alone would
+  conflate different battery capacities. Distinguish parked completion
+  from vacancy because the slot remains unavailable.
+- Preserve permanent column IDs for each catalogue. Validate against the
+  live mask for both directions of conversion. The one-point legal IDs
+  form a prefix, but the shared station's joint mask may have gaps.
+- One terminal sentinel has no actions. Multi-point encodings, table
+  storage, learning algorithms and tuning are outside this step. The
+  aliasing examples rule out assuming an exact aggregated MDP. Compare
+  coverage, service and cost on development data before choosing bins.
+
+## Step 4.2 — sparse action values and masked selection
+
+Approved. The [derivation and examples](TABULAR_REPRESENTATION.md#step-42-action-values-and-masked-selection)
+separate the course results from these implementation choices.
+
+- Bind each table to a single encoder. Keep only written pairs so reads
+  and policy decisions leave coverage counts unchanged. Dense storage
+  remains a candidate if measured occupancy justifies its fixed cost.
+- Default unseen entries to zero. Nonpositive returns make this optimistic
+  for costly actions. Other finite initial estimates remain configurable.
+- Keep raw assignment separate from eligibility. Recompute the legal
+  row from the public snapshot for every comparison and draw. A terminal
+  snapshot has no row and no decision.
+- Explore over all feasible IDs, including maximizers. Split exploitation
+  uniformly across exact ties to avoid favoring idle by catalogue order.
+  Use a private seeded generator for replay. Rewinding on reset preserves
+  estimates. Future training needs an explicit seed plan across episodes.
+- Keep epsilon explicit and fixed per policy instance. No schedule,
+  learning rule, convergence claim or performance comparison is approved
+  by these checks.
+
+## Step 4.3 — masked Q-learning
+
+Approved. See [the derivation and diagnostic](TABULAR_REPRESENTATION.md#step-43-masked-q-learning).
+
+- Start with a one-step model-free update. The station supplies a complete
+  reward, including any departure penalty. A live target uses the highest
+  legal successor estimate. This lets the behavior policy explore while
+  the target remains greedy. True termination ends the return.
+- Keep the updater separate from selection. The driver supplies the
+  configured discount as a scalar to keep scenario details private.
+  Require a positive learning rate up to one. Frozen evaluation calls
+  only the policy, avoiding even an explicit write of a zero estimate.
+- Validate each sample and finish all calculations before changing one
+  pair. Preserve the pre-update maximum when adjacent clock times share
+  a key. Return the arithmetic for inspection.
+- Continue the behavior stream across diagnostic episodes. Repeating a
+  scenario exercises previously written entries. The rates, seeds and
+  repetition count are verification inputs. Training budgets, tuning,
+  coverage requirements and evaluation protocols remain open.
+
+## Step 4.4 — masked SARSA
+
+Approved. The [on-policy derivation](TABULAR_REPRESENTATION.md#step-44-masked-sarsa)
+explains why the behavior policy also supplies the target action.
+
+- Preserve the approved Q-learning module and reuse its immutable
+  `QUpdate` result. A separate SARSA component reads one legal successor
+  estimate and returns the same four quantities for audit.
+- Let the driver choose each successor before updating and carry the
+  pending ID into execution. A second draw can change even a greedy
+  command when two physical steps share a key. Require the pending ID
+  on every live transition, including when the discount is zero.
+- At the horizon require no next action. Use the supplied reward once.
+  Validate both snapshots and all arithmetic before the single write.
+- Keep a continuous behavior stream across diagnostic days. Record
+  the sampled IDs and compare them against independent seeded replay.
+  Evaluate with a separate greedy policy and no updates. These settings
+  test sequencing and reproducibility. Scientific comparisons, GLIE
+  schedules and training budgets remain open.
+
+## Step 4.5 — shared training and frozen evaluation
+
+Approved. See the [training protocol and smoke results](TRAINING.md)
+and [mathematical rationale](TABULAR_REPRESENTATION.md#step-45-episodic-training-and-frozen-evaluation).
+
+- Define the budget by the ordered scenario list so all empty days and
+  repetitions are explicit. Reserve 0–9999 for development because the
+  earlier arrival diagnostics used this range. Keep experimental pools
+  empty until approval and validate disjoint membership before use.
+- Give each run a fresh table, visit ledger and continuous behavior
+  stream. Change epsilon in place once per episode. Keeping the two
+  update orders explicit protects SARSA's pre-write choice.
+- Keep frozen days separate and restart their independent tie stream
+  at each checkpoint for matched replay. The extra evaluations must
+  leave the training trajectory unchanged. Count unseen decisions
+  relative to actual training visits, including explicit zero updates.
+- Reuse the recorder's service definitions and physical audits for both
+  modes. The development curves motivate reporting shortages beside
+  costs. No schedule was selected by performance.
+- Use versioned data-only JSON with an exact encoder and catalogue.
+  Preserve explicit default entries and visits. Exact training resume
+  would also need generator state and a defined continuation boundary.
+
+## Step 4.6 — investigating declining frozen returns
+
+Scientific review passed. The project owner confirmed Safari acceptance.
+The [prospective design](TABULAR_STUDY.md) records
+the hypotheses and the [results](TABULAR_RESULTS.md) preserve the negative
+findings. These choices apply to this study only.
+
+- Allocate disjoint experimental pools above 9999. Keep development
+  replays separate. Pair scenario blocks, use independent behavior
+  streams and restart the same tie stream for each validation batch.
+- Use constant exploration for the budget curves. Decaying to the same
+  endpoint at each budget would change behavior at earlier episodes.
+- Screen rates and schedules first, then resolution and prior. This saves
+  computation at the cost of missing possible interactions. Refit both
+  finalists per algorithm on fresh blocks and rank by nominal reward.
+  Keep service measures visible because lower bills can reflect inaction.
+- Recommend coarse bins and α = 0.5 for both. Use linear ε and zero
+  initialization for Q-learning, constant ε = 0.3 and −25 CU for SARSA.
+  Both paired prior intervals span zero. Keep existing defaults unchanged.
+- Reserve the final 256 IDs. Neither validation set is a final estimate.
+  No seed, policy checkpoint or service threshold is approved for deployment.
+
+## Step 4.7 — frozen one-point comparison
+
+The [protocol](COMPARISON_PROTOCOL.md) preceded execution. See the
+[evidence](COMPARISON_RESULTS.md) for review.
+
+- Lock the ten Step 4.6 episode-2000 files by SHA-256. Preserve the five
+  paired training blocks in every load. Selecting a favorable individual
+  fit would bias the comparison. No tuning or training is allowed.
+- Lock 40000–40287 for this comparison only. Reuse each realized day
+  across policies. Keep all earlier roles separate, including the 256
+  project-wide final-test IDs. No Phase 4 exclusivity was found for them.
+- Resample days and matched training blocks as crossed units. Sharing
+  days accounts for common traffic. Sharing block indices preserves the
+  paired training inputs. Report the weak precision from only five fits.
+- Require the two admitted service intervals to lie within ±2 percentage
+  points before interpreting a smaller bill as comparable-service savings.
+  This proposed research margin applies here only. It is neither a course
+  requirement nor a calibrated customer preference.
+- Attempt bounded discrete search on every open objective. One charger
+  makes the search tractable. Keep separate proofs for maximum delivery
+  and minimum penalized cost because their solutions may differ.
+
+## Step 4.8 — final Phase 4 verification
+
+Closes Phase 4. See the [summary](PHASE4_SUMMARY.md) and the
+[Step 4.7 addenda](COMPARISON_RESULTS.md#post-experiment-addendum-a--theoretical-grounding).
+
+- Correct two numeric transcription errors in the results document
+  against the original records: the 0.5× Q-learning minus SARSA interval
+  endpoint from −2.38 to −2.37, and the nominal Price-Aware grid energy
+  from 47.20 to 47.19 kWh. A full sweep of 198 reported values found no
+  other discrepancy. Neither correction changes any conclusion, and the
+  second reflects that Price-Aware drew marginally less grid energy than
+  Immediate, consistent with its 278 of 288 maximum-delivery days.
+- Harden only `experiments/run_comparison.py`. Fit directories now use
+  the zero-padded `fit_000` convention the study writes, and a loaded
+  summary must carry the trial index requested. Confining the change to
+  this one file is deliberate: the Step 4.6 manifest pins
+  `run_tabular_study.py`, `tabular_design.py`, `tabular_measure.py` and
+  every `src/` file, so editing any of them would invalidate the study
+  audit and force re-running 11,040,000 learning updates.
+- Preserve `results/demonstrations/tabular_step47` unchanged as the
+  original Step 4.7 evidence, and publish the Step 4.8 re-run separately
+  as `tabular_step47_verified`. The hardened file's digest is pinned in
+  the original manifest, so the original directory can no longer be
+  re-analyzed with the current tree. Equivalence is demonstrated instead:
+  the decompressed daily records are byte-identical and every one of the
+  2,532 differing values in `analysis.json` lies under the
+  machine-dependent `selection_us_step` timer.
+- Preserve `docs/COMPARISON_PROTOCOL.md` byte for byte so its pinned
+  SHA-256 digest stays valid. Post-experiment theory and course-reference
+  material goes in clearly labelled addenda to the results document, never
+  into the preregistered methodology.
+- Record in the results document and the HTML report that neither
+  learner beat any deterministic baseline, that one charger leaves little
+  economic headroom, that the four work-conserving baselines are one
+  behavior, that the Q-learning initial value came from an inconclusive
+  near-tie resolved deterministically rather than by randomization, that
+  the 0.5× and 3× conditions are off-distribution transfer, and that
+  multi-charger contention motivates further work without predicting its
+  outcome.
+- Cite the lecturer's convergence conditions rather than implying
+  convergence. Lecture 6 pp. 15 and 23 require Robbins-Monro step sizes,
+  which a constant α = 0.5 violates, and p. 17 notes a fixed ε is not
+  GLIE. Both frozen settings are finite-budget empirical fits.
+
+### Project-owner decisions at the Phase 4 checkpoint
+
+Recorded after the owner approved the Phase 4 scientific and technical
+verification and gave visual acceptance of the revised HTML report.
+
+- **Reserve the 256 final-test scenario IDs for Phase 6.** The pool is
+  `partitions().test`, drawn from the shuffled 10000–35399 block and
+  spanning 10071–35353. It is now allocated exclusively to the
+  project-wide held-out evaluation in Phase 6. No Phase 5 activity may
+  read, generate or score these days. Earlier documents left the
+  allocation open; this entry closes it.
+- **Keep the ±2 percentage-point comparable-service margin as the
+  historical Phase 4 value.** It stays exactly as preregistered in the
+  [protocol](COMPARISON_PROTOCOL.md) so Step 4.7 remains interpretable
+  as executed, and it is not retroactively changed. It remains an
+  uncalibrated engineering tolerance: it rejected Price-Aware against
+  Immediate, so it is strict enough to deny equivalence to a policy the
+  project considers good.
+- **Calibration of that margin must happen before the final held-out
+  evaluation, not after.** Any revised margin must be justified and
+  written down before any reserved final-test day is generated or
+  scored, consistent with the
+  [formulation](MDP_FORMULATION.md#13-evaluation-metrics-and-feasibility-reference)
+  requirement to select the service margin, aggregation and uncertainty
+  method before final evaluation. A margin chosen after seeing held-out
+  outcomes would invalidate the comparison it is meant to support. The
+  Phase 4 value carries no commitment to reuse.

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When charging declines · Tabular control study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f3d;background:#f2f5f5;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102f3d;color:white;padding:42px 0 32px;border-top:5px solid #54d9bf}
+main,.wrap{width:min(1210px,93%);margin:auto}header p{color:#d9e7ed;margin-bottom:0;max-width:74ch}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em;margin:12px 0}
+h1{font-size:clamp(36px,5vw,64px);font-weight:620}
+h2{font-size:clamp(25px,3vw,34px)}h3{font-size:20px}
+a{color:#026963;text-underline-offset:4px}nav{display:flex;gap:22px;overflow:auto;white-space:nowrap;padding:16px 0;font-size:14px;font-weight:600}
+nav a{text-decoration:none}a:hover{text-decoration:underline}
+.tag{color:#036962;font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:.12em}
+header .tag{color:#87e9d7}section{margin:20px 0 36px;scroll-margin:80px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+.panel{background:white;border:1px solid #d5dfe0;padding:clamp(14px,2vw,25px);border-radius:14px;min-width:0;margin:10px 0}
+p{max-width:90ch;margin:10px 0}.note,small{color:#4e6671;font-size:14px}
+.big{font-size:38px;font-weight:650;letter-spacing:-.04em}
+.bar{background:#fff;border-block:1px solid #d5dfe0;position:sticky;top:0;z-index:2}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.controls{padding:10px 0}label,summary{font-weight:600;font-size:14px;cursor:pointer}
+select{max-width:100%;padding:8px 10px;background:white;color:#173647;border:1px solid #9ab4ba;border-radius:6px;font:inherit}
+.scroll{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:9px 11px;border-bottom:1px solid #e2e9ec}
+th{font-size:12px;background:#eef4f5;color:#47616b}
+td:first-child,th:first-child{text-align:left;font-weight:650;position:sticky;left:0;background:#f4f8f8}
+tr:hover td{background-color:#e9f8f5}svg{width:100%;display:block;min-width:410px}
+text{font:13px system-ui;fill:#48626e}svg circle:hover{stroke:#132d3c;stroke-width:2}
+.insight{padding:14px 18px;background:#e2f3ef;border-left:4px solid #138478;margin:14px 0}
+details{margin:16px 0}summary{color:#026963}
+code{overflow-wrap:anywhere;font-size:13px}footer{padding:25px 0 55px}
+@media(max-width:700px){.bar{position:static}.grid{gap:0}header{padding:24px 0}.controls{align-items:start}label{max-width:100%}td:first-child,th:first-child{position:static}}
+@media print{.bar{position:static}nav{display:none}.panel{break-inside:avoid}.scroll{overflow:visible}table{font-size:10px}td,th{padding:3px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="tag">Intelligent EV charging &nbsp; / &nbsp; 04.06 &nbsp; / &nbsp; Validation study</div>
+<h1>When charging declines</h1>
+<p>Can more training restore service? Both agents charged less often early in training.
+At episode 5,000 both still trailed a uniform policy in the budget study.
+Pooling observations into coarser states produced the strongest screening results.</p>
+</div></header>
+<main>
+<nav><a href="#selected">Candidates</a><a href="#budget">Training budget</a><a href="#replay">Development</a><a href="#search">Screens</a><a href="#validation">Confirmation</a><a href="#explore">Coverage &amp; data</a><a href="#methods">Methods</a></nav>
+<section id="selected">
+<div class="flex"><div class="tag">Nominal validation B · 96 days × 5 fits per setting</div><small>One point &nbsp; / &nbsp; 11 kW &nbsp; / &nbsp; Final test unused</small></div>
+<div class="grid" id="cards"></div>
+<p class="note">Higher daily reward is better. Each candidate maximizes its own algorithm’s validation mean. The rankings can change under retraining. Neither initialization contrast resolves a clear advantage.</p>
+</section>
+</main>
+<div class="bar"><div class="wrap flex controls">
+<label>Inspect algorithm &nbsp;<select id="algo"><option value="q_learning">Q-learning</option><option value="sarsa">SARSA</option></select></label>
+<label>Curve metric &nbsp;<select id="metric"><option value="reward">Reward · CU/day</option><option value="cost">Bill · CU/day</option><option value="unmet">Shortage · kWh/day</option><option value="fulfillment">Admitted energy · %</option><option value="all_fulfillment">Offered energy · %</option></select></label>
+</div></div>
+<div class="wrap">
+<noscript>Enable JavaScript for local charts or open analysis.json for numerical results.</noscript>
+<section id="budget">
+<div class="tag">01 &nbsp; Fixed exploration · validation A</div>
+<h2>Service fell, then partly recovered</h2>
+<p>Three matched training blocks. Current representation, α = 0.2, ε = 0.3, initial value 0. Each frozen check uses the same 48 days. The zero point is a shared uniform reference.</p>
+<div class="grid"><div class="panel"><h3>Exploratory training</h3><small>100-day blocks · changing policy</small><div id="learning"></div></div>
+<div class="panel"><h3>Frozen greedy validation</h3><small>Five checkpoints · equal spacing by checkpoint</small><div id="frozen"></div></div></div>
+<div class="panel" id="trajectory"></div>
+<p>Charging incurs an immediate bill. The shortage penalty arrives only at departure. Slow propagation of this penalty could favor waiting early on. Unseen choices become rare well before service recovers fully, so sparse visits alone cannot explain the pattern.</p>
+</section>
+<section id="replay">
+<div class="tag">02 &nbsp; Development only · Step 4.5</div>
+<h2>Replaying the original decline</h2>
+<p>One fit per setting, eight repeated training days and four separate probe days. The exploratory probe holds the table fixed and uses the last ε of each block. The original greedy actions, metrics and final policy reproduced exactly.</p>
+<div class="panel" id="dev"></div>
+<p>Lower bills coincided with larger shortages. Switching the prior to −25 CU left the original end returns unchanged. A uniform shift cancels from a nonterminal TD error at γ = 1 while that shift persists. The terminal boundary breaks this symmetry.</p>
+</section>
+<section id="search">
+<div class="tag">03 &nbsp; Adaptive screens · validation A</div>
+<h2>Which settings advanced?</h2>
+<p>500 episodes per fit, three blocks per row. Color encodes mean reward within each screen. Follow any row in the coverage explorer. Repeated settings use fresh policy streams.</p>
+<div id="screens"></div>
+<p>Both coarse cells advanced for each algorithm. Coarse keys pool physically different deadlines and demands. Fine keys split deadlines exactly, leaving many feasible choices unvisited. The design cannot isolate the individual effects of time and energy binning.</p>
+</section>
+<section id="validation">
+<div class="tag">04 &nbsp; Confirmation · validation B</div>
+<div class="flex"><h2>Return and service on fresh blocks</h2><label>Probe load &nbsp;<select id="load"><option value="1">Nominal ×1</option><option value="0.5">Light ×0.5</option><option value="3">Heavy ×3</option></select></label></div>
+<p>Five independent 2,000-day fits per candidate. All training used nominal traffic. The first trained row is the nominal choice even at other loads. All 96 validation days count, including empty days.</p>
+<div id="confirmation" class="panel"></div>
+<p>Offered fulfillment includes rejected energy. At triple traffic both recommendations serve only about 23% of offered energy. A feasible charging command does not guarantee satisfactory service.</p>
+</section>
+<section id="explore">
+<div class="tag">05 &nbsp; Evidence explorer</div>
+<h2>What did the policy actually visit?</h2>
+<div class="panel">
+<div class="flex"><label>Fit group &nbsp;<select id="cell"></select></label><label>Frozen probe &nbsp;<select id="cut"></select></label></div>
+<div id="diagnostics"></div>
+</div>
+</section>
+<section id="methods">
+<div class="tag">06 &nbsp; Methods &amp; reproducibility</div>
+<h2>What these estimates cover</h2>
+<div class="grid">
+<div class="panel"><h3>Controlled design</h3>
+<p>One 11 kW charger, quarter-hour intervals, 95% efficiency, masked commands 0 / 5.5 / 11 kW. Daily reward = −bill − 5 × unmet admitted kWh, γ = 1. Synthetic arrivals and prices.</p>
+<p>Shuffle 10000–35399 with seed 46017. Training A uses three 5,000-day blocks with shared prefixes. B uses five fresh 2,000-day blocks. Validation A and B use separate 48 and 96 days. The 256 final IDs remain reserved. Development uses only IDs below 10000.</p>
+<p>Behavior seeds 600000 + fit ID, continuous across episodes. Frozen tie seed 460001 per batch. Development replay uses 7 and 23. Matched days can yield different action paths.</p>
+<p>Constant ε = 0.3, linear 0.6 → 0.1 across each fit, exponential max(0.1, 0.6 × 0.995ᵏ), k from zero. Exploration totals differ. The −25 CU prior equals the penalty for 5 kWh.</p>
+</div>
+<div class="panel"><h3>Uncertainty and selection</h3>
+<p>Rank by unrounded nominal greedy return averaged over days then fits, breaking ties by setting ID. Carry one schedule and rate into screen B, then two settings to confirmation. Alternate loads never enter selection.</p>
+<p>Descriptive 95% Student intervals use three or five fit means, with paired differences taken inside training blocks. Reward charts show individual fits as thin lines and means in bold. A single replay or common reference has no fitting interval.</p>
+<p>Intervals condition on shared days and tie streams. They exclude validation sampling error, adaptive selection and multiple comparisons. Small samples, aggregation and independent behavior streams limit causal attribution. Validation B also selects settings. No convergence or final performance claim follows.</p>
+<p>Energy and completion pool raw denominators. A dash indicates an undefined quantity. CU denotes simulated currency units. Service and bill figures use the same days.</p>
+</div></div>
+<div class="panel" id="runtime"></div>
+</section>
+<footer>Reinforcement Learning &nbsp; / &nbsp; Dr. Teddy Lazebnik &nbsp; / &nbsp; Intelligent Electric Vehicle Charging</footer>
+</div>
+<script type="application/json" id="data">__STUDY__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+const fmt=(x,d=2)=>x==null?'—':x.toFixed(d).replace('-','−');
+const pct=x=>x==null?'—':fmt(100*x,1)+'%';
+const share=(x,n)=>n?pct((x||0)/n):'—';
+const names={q_learning:'Q-learning',sarsa:'SARSA'};
+const stages={replay:'Development',budget:'Budget',rates:'Screen A',bins:'Screen B',confirm:'Confirmation'};
+const group=(s,a=$('algo').value)=>data.cells.filter(c=>c.stage===s&&c.algorithm===a);
+const last=c=>c.probes.find(p=>p.k===c.budget&&p.load===1&&p.kind==='greedy');
+const setting=c=>[c.candidate.alpha,c.candidate.schedule,c.candidate.bins,'Q₀ '+c.candidate.initial].join(' · ');
+const range=r=>'['+fmt(r.low)+', '+fmt(r.high)+']';
+const delta=r=>fmt(r.mean)+' CU/day '+range(r);
+const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.split('|').map(h=>'<th>'+h+'</th>').join('')+
+ '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const metrics=p=>[fmt(p.reward),fmt(p.cost),fmt(p.unmet),pct(p.fulfillment),pct(p.all_fulfillment),pct(p.completion),pct(p.all_completion)];
+const columns='Reward|Bill|Unmet kWh|Energy in|Energy all|Done in|Done all';
+const key='<small>In = admitted sessions · All = all offers · Energy = fulfillment · Done = sessions completed · Bill and reward in CU/day</small>';
+const dot=(x,y,r,color,label)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"><title>'+label+'</title></circle>';
+const txt=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>';
+function chart(rows,field,color,label){
+ const scale=field.includes('fulfillment')?100:1;
+ const runs=field==='reward'?rows[0].ci.values.map((_,i)=>rows.map(p=>p.ci.values[i])):[];
+ const mean=rows.map(p=>p[field]*scale), all=mean.concat(...runs);
+ const lo=Math.min(...all),hi=Math.max(...all),span=(hi-lo)||1;
+ const X=i=>64+i*404/Math.max(1,rows.length-1),Y=v=>193-159*(v-lo)/span;
+ let code='<div class="scroll"><svg viewBox="0 0 500 250" role="img" aria-label="'+label+'">';
+ for(let j=0;j<=4;j++){
+  const v=lo+span*j/4,y=Y(v);
+  code+='<path d="M60 '+y+'H474" stroke="#d5dfe0"/>'+txt(52,y+4,fmt(v,span<10?2:1),'end');
+ }
+ const path=(a,w,opacity)=>'<polyline fill="none" stroke="'+color+'" stroke-width="'+w+'" opacity="'+opacity+'" points="'+a.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>';
+ code+=runs.map(a=>path(a,1,.32)).join('')+path(mean,3,1);
+ rows.forEach((p,i)=>{
+  code+=dot(X(i),Y(mean[i]),rows.length>10?3:5,color,p.k+' days · '+fmt(mean[i],3));
+  if(i===0||i===rows.length-1||(i+1)%Math.ceil(rows.length/6)===0)code+=txt(X(i),216,p.k);
+ });
+ return code+txt(265,242,label+' · episode')+'</svg></div>';
+}
+function overview(){
+ $('cards').innerHTML=Object.keys(names).map(a=>{
+  const c=group('confirm',a)[0],p=last(c);
+  return '<div class="panel"><div class="tag">'+names[a]+'</div><div class="big">'+fmt(p.reward)+' <small>CU/day</small></div>'+
+   '<strong>α '+setting(c)+'</strong><p>Bill '+fmt(p.cost)+' CU · '+fmt(p.unmet)+' kWh unmet per day</p>'+
+   '<small>95% interval '+range(p.ci)+' · '+pct(p.fulfillment)+' admitted energy served</small></div>';
+ }).join('');
+ const m=data.manifest;
+ $('runtime').innerHTML='<h3>'+data.elapsed.fits+' fits in '+fmt(data.elapsed.seconds)+' wall seconds</h3>'+
+ '<p>'+m.platform+' · '+m.machine+' · Python '+m.python+' · '+m.workers+' workers · 115,000 experimental training days + 96 replay days. Wall time includes probes and model export. Training times exclude both and overlap across workers.</p>'+
+ table('Stage|Fits|Wall s|Plan|Repetition scores',Object.keys(stages).map(s=>[stages[s],data.cells.filter(c=>c.stage===s).reduce((n,c)=>n+c.indices.length,0),fmt(data.seconds[s],3),'<a href="'+s+'_plan.json">Plan</a>','<a href="'+s+'_scores.json">Scores</a>']))+
+ '<p><a href="manifest.json">Run manifest</a> · <a href="partitions.json">Seed allocation</a> · <a href="analysis.json">Complete summary</a></p><code>'+m.command+'</code>';
+}
+function budget(){
+ const c=group('budget')[0],metric=$('metric').value;
+ $('learning').innerHTML=chart(c.training,metric,'#b25816','Block end');
+ $('frozen').innerHTML=chart(c.probes,metric,'#00776e','Frozen');
+ $('trajectory').innerHTML='<h3>Frozen checkpoints</h3>'+key+
+ table('Days|'+columns+'|Charge %|Unseen pair|SD',c.probes.map(p=>[p.k,...metrics(p),share(p.counts.charge,p.counts.multi),share(p.counts.multi_pair,p.counts.multi),p.k?fmt(p.ci.sd):'—']))+
+ '<small>Charge and unseen selected pair rates use multi-action decisions. Thin lines show separate fits for reward only.</small>'+
+ '<div class="insight">Paired reward change, 5,000 minus 100 episodes &nbsp; <b>'+delta(data.comparisons[c.algorithm].long_minus_short)+'</b></div>';
+}
+function replay(){
+ $('dev').innerHTML=key+table('Prior|Days|Probe|ε|'+columns+'|Unseen pair',group('replay').flatMap(c=>c.probes.map(p=>
+  [c.candidate.initial,p.k,p.kind==='greedy'?'Greedy':'Exploratory',fmt(p.epsilon,3),...metrics(p),share(p.counts.multi_pair,p.counts.multi)])));
+}
+function screens(){
+ $('screens').innerHTML=['rates','bins'].map(s=>{
+  const cells=group(s),scores=cells.map(c=>c.score);
+  const shade=v=>.06+.37*(v-scores.at(-1))/(scores[0]-scores.at(-1)||1);
+  return '<div class="panel"><h3>'+stages[s]+(s==='rates'?' · Learning rate × exploration':' · Representation × initialization')+'</h3>'+
+  '<small>★ Advanced · darker teal = higher reward · training seconds averaged over fits</small>'+
+  table('α · ε schedule · bins · prior|Reward|SD|95% interval|Bill|Unmet kWh|Energy in|Unseen pair|Train s',cells.map((c,i)=>{
+   const p=last(c);
+   return [(i<(s==='rates'?1:2)?'★ ':'')+setting(c),'<span style="display:block;padding:4px 10px;background:rgba(0,150,130,'+shade(p.reward)+')">'+fmt(p.reward)+'</span>',
+    fmt(p.ci.sd),range(p.ci),fmt(p.cost),fmt(p.unmet),pct(p.fulfillment),share(p.counts.multi_pair,p.counts.multi),fmt(c.seconds.reduce((a,b)=>a+b)/c.seconds.length)];
+  }))+'</div>';
+ }).join('');
+}
+function confirmation(){
+ const cells=group('confirm'),load=Number($('load').value),d=data.comparisons[$('algo').value];
+ const rows=[cells[0].probes.find(p=>p.k===0&&p.load===load),...cells.map(c=>c.probes.find(p=>p.k===2000&&p.load===load))];
+ const labels=['Uniform',...cells.map(c=>'Q₀ '+c.candidate.initial)];
+ $('confirmation').innerHTML=key+table('Setting|'+columns+'|SD|95% interval|Empty days',rows.map((p,i)=>
+  [labels[i],...metrics(p),i?fmt(p.ci.sd):'—',i?range(p.ci):'—',p.empty]))+
+ '<h3>Daily bill and admitted energy fulfillment</h3>'+
+ table('Setting|Bill · CU/day (0–60)|Energy served (0–100%)|Completed / admitted|Rejected / offered|Peak kW|Violations',rows.map((p,i)=>{
+  const bar=(value,max,col,t)=>'<div style="background:linear-gradient(to right,'+col+' '+value/max*100+'%,#f2f5f5 0);padding:4px 10px">'+t+'</div>';
+  const t=p.totals,n=p.ci.values.length;
+  return [labels[i],bar(p.cost,60,'#ffd5ae',fmt(p.cost)),bar(p.fulfillment,1,'#9edfd0',pct(p.fulfillment)),
+   fmt(t.completed/n,1)+' / '+t.admitted/n,t.rejected/n+' / '+t.offered/n,p.peak,t.violations];
+ }))+'<small>Session counts are per 96-day batch, averaged across fits. Lower bills may accompany lower service.</small>'+
+ '<div class="insight"><b>Nominal paired differences only</b><br>Candidate minus alternative prior &nbsp; '+delta(d.winner_minus_other)+
+ '<br>Candidate minus uniform &nbsp; '+delta(d.winner_minus_zero)+'</div>';
+}
+let groups=[];
+function choose(){
+ const c=groups[Number($('cell').value)];
+ $('cut').innerHTML=c.probes.map((p,i)=>'<option value="'+i+'">'+p.k+' days · '+p.kind+' · ×'+p.load+'</option>').join('');
+ $('cut').value=c.probes.indexOf(last(c));
+ inspect();
+}
+function inspect(){
+ const c=groups[Number($('cell').value)],p=c.probes[Number($('cut').value)],x=p.counts,v=p.visit,b=p.alias;
+ const paths=c.indices.map(id=>'fit_'+String(id).padStart(3,'0')+'/');
+ const file=(path,title)=>'<a href="'+path+'">'+title+'</a>';
+ $('diagnostics').innerHTML='<p><b>'+names[c.algorithm]+' · '+stages[c.stage]+'</b> · '+p.days+' days per probe · ε '+fmt(p.epsilon,3)+'</p>'+
+ table('Days trained|'+columns,[[p.k,...metrics(p)]])+key+
+ '<h3>Frozen decisions pooled over fits</h3>'+
+ table('Choice set|Decisions|Unseen state|Unseen selected pair|Charge|Unseen / legal IDs|Strict preference',[
+  ['Multiple',x.multi,share(x.multi_state,x.multi),share(x.multi_pair,x.multi),share(x.charge,x.multi),share(x.unseen_legal,x.feasible),share(x.strict,x.multi)],
+  ['Idle only',x.single,share(x.single_state,x.single),share(x.single_pair,x.single),'—',share(x.single_pair,x.single),'—']])+
+ '<small>Strict preference requires an unseen ID above every visited feasible value and at least one visited ID. '+(x.strict_chosen||0)+' such choices taken. Unseen means absent from training.</small>'+
+ table('Urgency before action|Decisions|Charge count|Charge rate|Departure shortage · pooled kWh',Object.entries(p.urgency).map(([u,t])=>[u,t.n,t.charge,share(t.charge,t.n),fmt(t.shortage)]))+
+ '<h3>Training visits at this checkpoint · means across fits</h3>'+
+ table('States|Pairs|One visit|Median visits|Max visits|Multi visits|Idle-only visits|Charges',[[v.states,v.pairs,v.once,v.median,v.maximum,v.multi,v.single,v.charging].map(z=>fmt(z,1))])+
+ '<p>Among '+fmt(b.repeated,1)+' repeated multi-action keys per probe, '+fmt(b.deadlines,1)+' combined multiple remaining times. Mean within-key demand span was '+fmt(b.kwh)+' kWh.</p>'+
+ '<div class="grid"><div><h3>Behavior reward · CU/day</h3>'+chart(c.training,'reward','#b25816','Block end')+'</div><div><h3>Mean absolute TD error · CU</h3>'+chart(c.training,'td','#00776e','Block end')+'</div></div>'+
+ '<details><summary>Training blocks and cumulative table size</summary>'+
+ table('End|Last ε|Reward|SD|Bill|Unmet|Mean abs. TD|States|Pairs',c.training.map(t=>[t.k,fmt(t.epsilon,3),fmt(t.reward),fmt(t.ci.sd),fmt(t.cost),fmt(t.unmet),fmt(t.td,3),fmt(t.states,1),fmt(t.pairs,1)]))+'</details>'+
+ '<h3>Individual fits and local records</h3>'+
+ table('Fit ID|Probe reward|Full train s|Model|Daily train|Daily probe|Summary',paths.map((path,i)=>[c.indices[i],fmt(p.ci.values[i],4),fmt(c.seconds[i],3),
+ file(path+'policy_'+p.k+'.json','JSON'),file(path+'training.jsonl.gz','JSONL.gz'),file(path+p.kind+'_'+p.k+'_'+p.load+'.jsonl.gz','JSONL.gz'),file(path+'summary.json','JSON')]));
+}
+function update(){
+ budget();replay();screens();confirmation();
+ groups=['confirm','bins','rates','budget','replay'].flatMap(s=>group(s));
+ $('cell').innerHTML=groups.map((c,i)=>'<option value="'+i+'">'+stages[c.stage]+' · '+setting(c)+'</option>').join('');
+ choose();
+}
+$('algo').onchange=update;$('metric').onchange=budget;$('load').onchange=confirmation;
+$('cell').onchange=choose;$('cut').onchange=inspect;
+overview();update();
+</script>
+</body>
+</html>
