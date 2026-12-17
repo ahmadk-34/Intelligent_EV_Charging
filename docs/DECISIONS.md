@@ -818,3 +818,299 @@ verification and gave visual acceptance of the revised HTML report.
   method before final evaluation. A margin chosen after seeing held-out
   outcomes would invalidate the comparison it is meant to support. The
   Phase 4 value carries no commitment to reuse.
+
+## Step 5.1 — deep RL foundations and multi-charger features
+
+Representation only. See the [foundations](DEEP_RL_FOUNDATIONS.md).
+
+- Investigate approximation because a product table has exponentially
+  many cells. Its six-point float64 bound is 361.15 EiB. The two-point
+  row bound exceeds 192,000 updates by a factor of 45. Reachability is
+  unmeasured for multiple points.
+- Set the agent state to the current observation, with no recurrent
+  carry, following Lecture 7 p. 7. The approved MDP argues the process is
+  Markov in the full modeled state for fixed known schedules.
+- Hand-build the features rather than learning a representation. The
+  physics is known, and an auditable map keeps a negative Phase 5 result
+  attributable between representation and algorithm. The cost is that the
+  network cannot repair a feature we failed to supply.
+- A full 11 kW interval supplies 2.6125 battery kWh. The Phase 4 default
+  positive bin edges are 0.5, 1, 2, 4, 8 and 16 times this energy.
+  The coarse fit uses 1, 4 and 8. Step 5.4A uses individually executable
+  power for urgency. See the exclusive thresholds below.
+- Emit ten exact zeros for a vacant point, and `occupied = satisfied = 1`
+  with a positive `steps_left_norm` for a vehicle at target. Both leave
+  only the idle command, but a satisfied vehicle still blocks its point
+  until its declared departure, which the network must be able to see.
+- Order charger blocks by ascending physical slot index. Arrivals fill
+  the lowest free point, so the ordering is meaningful and deterministic.
+  No permutation invariance is assumed, and none is implemented.
+- Use the approved separate action-out networks with exact widths
+  18/28/38/68 and 3/9/27/729 permanent outputs. ID 7 is (11, 5.5)
+  at two points and (0, 0, 0, 0, 11, 5.5) at six. Keep padding for tests.
+  Action-in could reduce output growth. The approved action-out design
+  permits one-pass scoring but exposes each output to sparse direct
+  supervision (Lecture 7 p. 24 and Lecture 8 p. 11).
+- Enforce feasibility outside the approximator by driving infeasible
+  scores to minus infinity before any maximization. No weight setting can
+  then select an infeasible command. Keep per-vehicle and shared-grid
+  causes separable so contention can be measured rather than assumed.
+- Future DQN combines approximation, bootstrapping and off-policy
+  learning. No general convergence guarantee applies (Lecture 7 p. 36
+  and Lecture 8 p. 18).
+- Preserve the historical Phase 4 directory-wide verifier. Use static
+  dependency closures for Phase 5.
+
+## Step 5.2 — network architecture and experimental provenance
+
+Architecture only. See the [foundations](DEEP_RL_FOUNDATIONS.md).
+
+- Keep the Phase 4 snapshot at `e608d873`. Strict verification needs
+  the ignored study and verified comparison artifacts as well as the
+  original revision. In the current tree verify all original hashes,
+  compare scientific records and reproduce the analysis.
+- Record future experiments by transitive import closure from declared
+  entry modules rather than by directory glob, computed statically with
+  `ast` so recording imports nothing and cannot execute project code.
+  Report drift in four separate categories — changed, missing, newly
+  required, environment — so a failure names what moved. A file added to
+  the package and imported by nobody appears in none of them.
+- Declare configs and inputs explicitly, because the closure pins source
+  text and not behaviour. Phase 5 code must not reach modules through
+  `importlib` with a computed name, which static analysis cannot see.
+- Across the ten frozen fits, the union contains 642 distinct coarse
+  keys out of an alphabet bound of 2,808 (22.86%). Reachability for
+  multi-point tables remains unknown.
+- Preserve the standard-library mathematical reference and historical
+  environment. The numerical layers take vectors, while selection
+  helpers import masking utilities from the feature module. Conditional
+  acceleration approval is recorded below.
+- Make the output layer affine with zero initial bias. Every reward here
+  is at most zero, so the head must represent negative values; a
+  non-negative output activation could not represent the function.
+- Use He scaling for hidden ReLUs and inverse fan-in variance for tanh
+  and affine outputs. Retain a linear control and configurable hidden
+  sizes. Architecture hyperparameters have not been selected.
+- Implement both squared error and Huber without selecting either. The
+  shortage penalty of 5 CU per unmet battery kWh lands in a single
+  interval at departure, so one transition can carry a 200 CU error while
+  neighbours carry fractions of a CU; Huber caps that gradient at delta.
+- Mask infeasible outputs before maximization and reject empty masks
+  for selection. The numerical helper uses the lowest tied index.
+  The policy uses the seeded uniform rule adopted in Step 5.3.
+- Implement no optimiser in Step 5.2. The gradient interface returns
+  per-parameter gradients, which is all SGD or Adam needs. Note that
+  Adam's adaptive step does not restore the Robbins-Monro condition that
+  Phase 4 already violated, so a Phase 5 result will again be a
+  finite-budget empirical fit.
+- Monitor large value estimates (Lecture 8 pp. 18 and 29). The empirical
+  maximum penalized cost of 729.70 CU is only a scale reference. The
+  Step 5.4A bounds below replace the original peak-tariff interpretation.
+
+## Step 5.3 — experience replay infrastructure
+
+Infrastructure only. See the [foundations](DEEP_RL_FOUNDATIONS.md).
+
+- Use Phase 4's seeded uniform choice among exact feasible maxima.
+  Seed 100 with idle actions and an initialized network produced zero
+  ties in the four development trajectories. Trained tie rates are unknown.
+- Give scenario generation, policy draws and replay separate RNG state.
+  Seed assignment and independence limits appear below.
+- Store feasibility masks as one integer with an explicit catalogue
+  width, preserving exact semantics through a round-trip test. Measured
+  saving at six points is 96.6%, from 5,928 bytes to 200.
+- Validate every transition at construction and refuse an infeasible
+  executed action, an empty current mask, mismatched widths, non-finite
+  values, a boolean posing as an action ID, and any disagreement between
+  the terminal flag and an empty successor mask in either direction.
+- Copy caller sequences into tuples and packed integers so stored
+  experience cannot be mutated through an external reference. Keep the
+  replay module's import closure empty of other project modules, so no
+  simulator or scenario object can enter storage even by accident.
+- Bind a buffer to one station shape on its first transition so a
+  one-point and a six-point representation can never mix in a batch.
+- Sample uniformly without replacement within a mini-batch. Defer
+  prioritised replay, which needs importance weights to stay unbiased
+  and would add a confound before a baseline exists. Record that uniform
+  sampling under-draws the departure-penalty transitions that carry the
+  largest learning signal.
+- Expose capacity and warm-up as validated parameters without selecting
+  values, since neither is fixed by theory and both are experiments.
+- Experience replay may mix older policies. The proposed greedy
+  bootstrap may also differ from the behavior policy even without replay.
+- The original pre-hardening six-point timing projected 28.1 hours per
+  2,000-day fit. The audit projected 28.50 hours. At 120 full fits that
+  is 142.52 days, versus 68.29 days at the historical mixed budget of
+  115,000 experimental days. These are serial projections (§17.3).
+
+## Step 5.4A — handover corrections and regression checks
+
+The project owner approved the audit and separate station-specific
+networks. See the [mathematical derivations](DEEP_RL_FOUNDATIONS.md).
+
+- Preserve all feature widths. Version `station/2` uses the largest
+  catalogue level within the point, vehicle and grid limits with the
+  other points idle. For positive demand, zero capability means blocked.
+  At positive capability compare demand to the energy available in all
+  remaining intervals and after waiting one interval. Strict excess
+  means infeasible first, then must charge, otherwise can wait. Equality
+  is sufficient. Validate public observations against the exact joint
+  mask before scoring. Empty two- and six-point padded inputs can coincide.
+- Reject nonfinite parameters, intermediate values, gradients and loss
+  results. Keep the hand-derived standard-library network independently
+  usable. Do not infer convergence from gradient agreement.
+- Validate replay batches atomically. Retain declared dimensions on
+  clear. Future imports must match the full encoder and catalogue
+  identity recorded in the fit manifest (§14.3).
+- Pin regular parent package initializers and declared files. Interpreter,
+  system, architecture and declared distribution mismatches block replay.
+  Git metadata differences are informational. Test edits are confined
+  to temporary packages.
+- Keep matched scenario IDs in a separate allocation. Derive five
+  role-specific seeds with `phase5_seeds` (§15). Isolated generator
+  state alone cannot establish statistical independence.
+- For the default synthetic generator at most 24 admissions per point
+  can request up to 70 kWh each. Shortage is bounded by 1,680N kWh.
+  For grid cap K, the fixed schedule bounds the bill by 14.4K CU.
+  A full day at the maximum price would instead give 28.8K CU (§7.7).
+- The owner approved a future isolated `.venv-torch/` backend subject to
+  equivalence verification. No package version is selected. Preserve
+  `.venv` and defer installation until separately authorized. Compare
+  CPU weights, predictions, gradients, masked decisions and repeated
+  execution at prespecified tolerances. Report failures before any use
+  in experiments. Treat MPS as a separate possible investigation.
+
+## Step 5.4B — isolated tensor environment
+
+- Step 5.4A is approved. The owner authorized PyTorch and its required
+  dependencies in the ignored `.venv-torch/` only. The original default
+  environment stays dependency-free. The optional extra pins 2.15.0.
+  A CPython 3.12 macOS arm64 wheel lock pins all ten distributions and
+  their hashes. Both diagnostic manifests verify package versions.
+- Use one CPU thread and float64 as the initial numerical reference.
+  The [environment study](PYTORCH_ENVIRONMENT.md) found float32 MPS
+  functional but slower on these synchronized small calls. MPS lacks
+  float64 here. More CPU threads also increased some update costs.
+  Timing evidence alone cannot validate parameter or gradient equivalence.
+- Step 5.4B is ready for review. Keep the Python implementation intact.
+  Step 5.4C would verify explicitly shared weights, gradients and masked
+  decisions before any deep control implementation or training.
+
+## Step 5.4C — optional accelerated action-value network
+
+- Step 5.4B is approved. Step 5.4C is ready for review. Use CPU float64
+  with the exact station layouts, affine head and Python initializer.
+  Copy parameters into independent storage to preserve orientation and
+  remove differences in RNG algorithms from the comparison. Keep the
+  Python network unchanged as the independent reference.
+- Require versioned parameter JSON with a trusted expected architecture.
+  Preserve the approved feature and catalogue order. A future fitted
+  model also needs a verified manifest for source, settings and identity.
+- Compute fixed-target half-square or Huber terms only at feasible
+  selected IDs and average over rows. Leave the future loss choice open.
+- Preserve exact seeded uniform tie-breaking. Return close lower scores
+  for review without promoting them. A tiny tanh case changes the exact
+  maximizer set within numerical tolerance. [Section 20](DEEP_RL_FOUNDATIONS.md#20--step-54c--cpu-tensor-implementation)
+  records the counterexample and all 12 initial comparisons. Defer
+  scientific use pending the separate Step 5.4D audit. No control
+  algorithm or training choice is approved by these checks.
+
+## Step 5.4D — Independent backend audit
+
+Preserve exact maxima and seeded draws. The approved combined float64
+tolerance applies to direct numerical comparisons. Treat finite differences
+as a separate estimator and reject ReLU region changes. The bounded audit
+passed and permits masked control development.
+See [verification and limitations](BACKEND_EQUIVALENCE.md).
+
+## Step 5.4E — Masked DQN
+
+Count warm-up and update frequency in stored decisions. Count target
+copies in completed optimizer steps. Never send terminal states through
+bootstrap inference. Use the existing fixed reward and exact masks.
+Neither loss nor optimizer has been selected by performance.
+See [verification and limitations](DEEP_CONTROL.md).
+
+## Step 5.4F — Station integration
+
+Use the same physical and service audits as the tabular evaluation.
+Separate learner timing, simulation and logging from setup. The
+six-point estimate is conditional on batch 16 and one update per
+four decisions. No long run or tuning is authorized here.
+See [verification and limitations](DEEP_CONTROL.md).
+
+## Step 5.5 — Masked Double DQN
+
+Use Lecture 8 p. 20 with the same frozen copy schedule and architecture
+as DQN. Separate online exact-tie draws during bootstrap from behavior
+to avoid shifting exploration. Correlated networks can still be biased.
+See [verification and limitations](DEEP_CONTROL.md).
+
+## Step 5.6 — Reproducible deep pilots
+
+Keep training, validation and development IDs separate by construction.
+Restore JSON policies in an evaluator with no learner. Anchor recorded
+files to a separately retained SHA-256 digest. Rebuild training state by
+replaying the ordered prefix. Retire the pilot fixtures from independent
+performance claims. No pilot result determines future settings.
+See [verification and limitations](DEEP_TRAINING.md).
+
+## Step 5.7A — Development diagnosis and prospective design
+
+Steps 5.4D–5.6 are technically approved. Preserve the four pilot records
+and their consumed days. Measure shortage sampling on actual replay
+batches, distinguish forced idle from avoidable idle, and compare
+one-factor probes on matched development days. Keep the known terminal
+decision separate from claims about multistep learning. The
+[diagnostic record](DEEP_DIAGNOSTICS.md) shows sparse saturated feedback,
+partial recovery and regressions. Retain the physical model and reward.
+Use verified fit-level restart from seed. Frozen weights support scoring
+only. The short process comparison supports budgeting serially.
+
+The [proposed study](DEEP_RL_STUDY.md) limits combinations and keeps a
+fixed anchor so algorithm effects can be examined separately from
+setting selection. Prefer balanced screening with repeated training and
+fresh confirmation, subject to approval. A smaller budget reduces seed
+coverage. The larger tier includes six-charger selection. No tier,
+winning configuration or Phase 6 equivalence margin is approved here.
+Preserve the historical service rule and keep the final reserve sealed.
+
+## Step 5.7B — Balanced approval and numerical stop
+
+The project owner approved Step 5.7A and the balanced design. Freeze
+[the protocol](DEEP_RL_STUDY.md) and the conditional jobs before opening
+each partition. After all 112 screening fits, Double DQN C06 exceeded
+the 100000 absolute Q limit on day 418 in its second two-charger
+finalist repetition. The [stop record](DEEP_STUDY_STOP.md) preserves
+all scores, completed finalist outcomes and limitations. Treat this
+as a scientific failure. No automatic replacement, exclusion, retry,
+threshold change or promotion is permitted. The remaining design
+requires review. The original defaults, service rule and withheld
+partitions remain unchanged.
+
+## Steps 5.7B and 5.8 — Owner-approved continuation and evidence lock
+
+On 17 December 2026 the project owner approved the [post-observation
+amendment](DEEP_AMENDMENT_APPROVAL.md) following [forensic review](DEEP_STABILITY.md).
+The [original study](DEEP_RL_STUDY.md) and failed C06 attempt stay intact.
+Bind the approval, original tree, forensic digests and loaded sources in
+a separate continuation manifest. Use the same production updates,
+daily numerical guards and original assignments. Retain losslessly
+compressed per-update diagnostics to stay within the aggregate byte cap.
+A numerical breach terminates that fit and disqualifies a finalist pair.
+An integrity violation would halt the study. No replacement, reclassification
+or retry. Retain the one historical reconstruction outside statistical
+counts and inside compute and storage accounting.
+
+Require three successful complete repetitions at each finalist size,
+finite accounting, no violations, verified restoration and positive
+delivery per size. Applying the unchanged score selected C01 for both
+algorithms. Keep C00 as the fixed comparison. After confirmation, withhold
+incomplete paired estimates and show only labeled survivor descriptions
+for affected methods. The [results](DEEP_RESULTS.md) retain every failure.
+The primary remains unresolved. Conditioning on stability can bias
+selection and leaves unequal candidate counts. Choosing a new primary,
+pooling partial blocks or tuning on confirmation would undermine the
+original comparison. The historical service check remains descriptive.
+No transfer to the reserved pool, final equivalence margin or scientific
+acceptance follows from this checkpoint.
