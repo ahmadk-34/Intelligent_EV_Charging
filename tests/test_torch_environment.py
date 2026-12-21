@@ -23,7 +23,17 @@ class IsolationTests(unittest.TestCase):
         pins = [line.split()[0] for line in probe.LOCK.read_text().splitlines()
                 if line.startswith("torch==")]
         self.assertEqual(len(pins), 1)
-        self.assertEqual(project["optional-dependencies"]["torch"], pins)
+        # The published optional dependency pins the public Torch version;
+        # the platform lock must additionally preserve the exact wheel build.
+        public_pin = project["optional-dependencies"]["torch"]
+        mac_pins = [line.split()[0] for line in
+                    Path("requirements-torch-macos-arm64.txt")
+                    .read_text().splitlines() if line.startswith("torch==")]
+        self.assertEqual(public_pin, mac_pins)
+        if probe.LOCK.name == "requirements-torch-linux-x86_64.txt":
+            self.assertEqual(pins, [public_pin[0] + "+cpu"])
+        else:
+            self.assertEqual(public_pin, pins)
 
     def test_missing_dependency_message(self) -> None:
         with patch.object(probe, "torch", None):

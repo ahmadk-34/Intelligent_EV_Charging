@@ -137,12 +137,24 @@ def provenance(design: Design) -> Row:
 
     def git(*args: str) -> str:
         return subprocess.check_output(["git", *args], cwd=root,
-                                       text=True).strip()
+                                       text=True, stderr=subprocess.PIPE).strip()
+
+    try:
+        revision = git("rev-parse", "HEAD")
+    except subprocess.CalledProcessError as exc:
+        # Handover archives intentionally omit .git. Record the absence;
+        # never invent a revision or treat an archive as a clean checkout.
+        if "not a git repository" not in (exc.stderr or "").lower():
+            raise
+        revision, dirty = None, None
+    else:
+        dirty = bool(git("status", "--porcelain"))
 
     code = sorted((root / "src" / "ev_charging").rglob("*.py"))
     return {
-        "revision": git("rev-parse", "HEAD"),
-        "dirty": bool(git("status", "--porcelain")),
+        "revision": revision,
+        "dirty": dirty,
+        "source_origin": ("archive_without_git" if revision is None else "git"),
         "source_sha256": {str(p.relative_to(root)): hashlib.sha256(
             p.read_bytes()).hexdigest()
             for p in code + [Path(__file__).resolve()]},
