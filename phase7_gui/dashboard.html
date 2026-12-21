@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV Charging Lab | Interactive simulator</title>
+<style>
+:root{--ink:#142b2d;--muted:#617476;--edge:#d4e2df;--green:#087d66;--blue:#2756a8;--bg:#f2f6f5;--paper:#fff;--amber:#98600a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#153d3a;color:#fff;padding:23px max(24px,calc((100% - 1400px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:26px;line-height:1.12;margin:0}header p{margin:6px 0 0;color:#c7ded7;font-size:13px}.scope{border:1px solid #95c8bb;color:#dbf8ef;padding:7px 11px;border-radius:20px;font-size:12px;white-space:nowrap}main{max-width:1440px;margin:auto;padding:24px}h2{font-size:19px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}.panel{background:var(--paper);border:1px solid var(--edge);border-radius:14px;padding:18px;box-shadow:0 3px 10px #12352f08}.controls{display:grid;grid-template-columns:1.25fr .7fr 1fr 1fr auto;gap:14px;align-items:end}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}select,button{font:inherit;border:1px solid #a6c2ba;border-radius:8px;background:white;color:var(--ink);padding:9px 12px}select{width:100%;max-width:100%}button{cursor:pointer;font-weight:650}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5ca8d7;outline-offset:2px}.timeline{margin-top:16px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}.toolbar{display:flex;gap:7px;flex-wrap:wrap}.clock{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}.scrubber{width:100%;accent-color:var(--green)}.small{font-size:12px;color:var(--muted)}.caption{color:var(--muted);font-size:13px;margin:8px 0 0}.section{margin-top:18px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.policy-head{display:flex;justify-content:space-between;align-items:start;gap:8px;border-bottom:1px solid var(--edge);padding-bottom:12px}.policy-head h2{margin:0}.cap{font-weight:700;font-size:12px;color:var(--green);white-space:nowrap}.meter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0}.meter{background:#f1f7f5;border-radius:8px;padding:10px;min-width:0}.meter strong{font-size:21px;display:block;font-variant-numeric:tabular-nums}.meter span{font-size:11px;color:var(--muted)}.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.slot{border:1px solid #d6e3df;border-radius:10px;padding:11px;min-height:115px;background:#fbfdfc}.slot.active{border-left:4px solid var(--green)}.slot-title{display:flex;justify-content:space-between;gap:5px;font-size:12px;font-weight:650;align-items:center}.slot-info{font-size:12px;color:#45605f;margin-top:5px;overflow-wrap:anywhere}.pill{font-size:10px;border-radius:12px;padding:3px 6px;background:#e0ece8;color:#235e53;white-space:nowrap}.pill.wait{background:#fff1d5;color:#87590c}.chargebar{height:7px;background:#dfe9e5;border-radius:5px;margin:8px 0;overflow:hidden}.chargebar i{display:block;height:100%;background:#369e80}.events,details{margin-top:12px;background:#f4f8f7;padding:10px;border-radius:8px;font-size:12px;overflow-wrap:anywhere}.feasible-content{max-height:95px;overflow:auto}.metricrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.metricrow .meter strong{font-size:19px}.chart{width:100%;height:auto;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:13px;height:3px;vertical-align:middle;margin-right:5px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--edge);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:#476460;background:#f2f7f5;font-size:12px}td{font-size:13px}.compare-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.alert{border:1px solid #eccb85;background:#fff6de;color:#79510a;border-radius:8px;padding:9px 12px;font-size:13px;margin-top:12px}footer{margin:20px 0 7px;color:var(--muted);font-size:12px}code{font-size:12px;overflow-wrap:anywhere}.hidden{display:none}
+@media(max-width:1000px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.clock{font-size:18px}header{padding:20px}main{padding:15px}}
+@media(max-width:500px){.slots{grid-template-columns:1fr}.meter-grid,.metricrow{grid-template-columns:repeat(2,1fr)}.scope{white-space:normal}h1{font-size:22px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><div><h1>EV Charging Lab</h1><p>Interactive replay · Intelligent Electric Vehicle Charging</p></div><span class="scope">Development scenarios only</span></header>
+<main>
+<section class="panel" aria-label="Simulation controls">
+<div class="controls">
+<div><label for="scenario">Scenario</label><select id="scenario"></select></div>
+<div><label for="size">Charging points</label><select id="size"></select></div>
+<div><label for="a">Controller A</label><select id="a"></select></div>
+<div><label for="b">Controller B</label><select id="b"></select></div>
+<button id="export">Export matched replay</button>
+</div>
+<div class="timeline">
+<div class="toolbar"><button id="reset">Reset</button><button id="prev" aria-label="Previous interval">− Step</button><button id="play" class="primary">▶ Play</button><button id="next">+ Step</button></div>
+<div><label for="step">Decision interval · <span id="stepLabel"></span></label><input class="scrubber" id="step" type="range" min="0" max="95" value="0" step="1"></div>
+<div class="clock" id="clock" aria-live="polite"></div>
+</div>
+<p class="caption">Replay of verified simulator recordings. Both controllers receive identical offers and published tariffs. A step displays the occupants at its start and the measurements and totals at its end.</p>
+<div id="modeAlert" class="alert hidden"></div>
+</section>
+<section class="panel section">
+<div class="compare-head"><h2>Station conditions</h2><span id="shared" class="small"></span></div>
+<div class="metricrow" id="conditions"></div>
+</section>
+<section class="workspace section" aria-label="Matched station replays">
+<article id="panelA" class="panel"></article><article id="panelB" class="panel"></article>
+</section>
+<section class="panel section">
+<h2>Power over the day</h2>
+<div class="legend"><span><i style="background:#087d66"></i>Controller A · interval mean</span><span><i style="background:#2756a8"></i>Controller B · interval mean</span><span><i style="background:#98600a"></i>Shared capacity</span></div>
+<svg id="powerchart" class="chart" viewBox="0 0 900 180" role="img" aria-label="Interval average power for both controllers"></svg>
+<p class="caption">The instantaneous peak and reserved command are shown separately in each controller panel. Future intervals are hidden until replay reaches them.</p>
+<h3 style="margin-top:12px">Published electricity tariff</h3>
+<svg id="pricechart" class="chart" viewBox="0 0 900 140" role="img" aria-label="Published price per grid kWh"></svg>
+<p class="caption">The tariff is known to the scheduler in advance. Future realized vehicle offers are not policy inputs.</p>
+</section>
+<section class="panel section">
+<div class="compare-head"><h2 id="metricHeading">Cumulative measures</h2><span class="small">Station totals · not normalized</span></div>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th id="thA"></th><th id="thB"></th><th>A − B</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p id="serviceNote" class="caption"></p>
+<div id="finalSessions" class="hidden"><h3 style="margin-top:18px">End-of-day service records</h3><div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Arrival</th><th>Departure</th><th>Requested (kWh)</th><th>A delivered</th><th>B delivered</th><th>A outcome</th><th>B outcome</th></tr></thead><tbody id="sessions"></tbody></table></div></div>
+</section>
+<footer>Phase 7 · synthetic development replay. Frozen C01 block 0 is an illustrative, fixed checkpoint, not a newly selected best model. No training or Phase 6 test days. All currency values are synthetic cost units (CU). <span id="fingerprint"></span></footer>
+</main>
+<script id="data" type="application/json">__REPLAY_DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent);
+const E=id=>document.getElementById(id);
+const name=k=>({dqn:"DQN · C01 block 0",double_dqn:"Double DQN · C01 block 0"})[k]||k;
+const fmt=(v,n=2)=>v===null||v===undefined?"N/A":Number(v).toFixed(n);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const hour=step=>String(Math.floor(step*15/60)).padStart(2,"0")+":"+String(step*15%60).padStart(2,"0");
+const pct=(x,y)=>y?100*x/y:null;
+let t=0,timer=null;
+function options(el,items,desired){el.innerHTML=items.map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+'</option>').join("");if(items.some(([v])=>String(v)===String(desired)))el.value=desired;}
+options(E("scenario"),Object.entries(D.scenarios).map(([id,x])=>[id,x.label]),"nominal108");
+options(E("size"),D.sizes.map(n=>[String(n),String(n)]),"3");
+function group(){return D.scenarios[E("scenario").value].stations[E("size").value];}
+function policies(){const keys=Object.keys(group().policies),items=keys.map(k=>[k,name(k)]);options(E("a"),items,keys.includes(E("a").value)?E("a").value:keys.includes("double_dqn")?"double_dqn":"Immediate");options(E("b"),items,keys.includes(E("b").value)?E("b").value:"LST");}
+function stop(){if(timer!==null){clearInterval(timer);timer=null;}E("play").textContent="▶ Play";}
+function reset(){stop();t=0;render();}
+function meter(label,value){return '<div class="meter"><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span></div>';}
+function actionTuple(id,n,levels){const x=Array(n);for(let j=n-1;j>=0;j--){x[j]=levels[id%levels.length];id=Math.floor(id/levels.length);}return "("+x.join(", ")+")";}
+function panel(el,key,record,cfg){
+const r=record.intervals[t],id=record.identity,tag=id.type==="baseline"?"Traditional / random policy":"Frozen model";const hash=id.sha256?" · SHA-256 "+id.sha256.slice(0,12):"";
+let h='<div class="policy-head"><div><h2>'+esc(name(key))+'</h2><div class="small" title="'+esc(id.sha256||"")+'">'+esc(tag+hash)+'</div></div><span class="cap">'+(r.totals.violations?"CAP VIOLATION":"Within capacity")+'</span></div>';
+h+='<div class="meter-grid">'+meter("Requested kW",fmt(r.requested,1))+meter("Instantaneous peak kW",fmt(r.instantaneous,1))+meter("Interval-average kW",fmt(r.average,2))+'</div>';
+h+='<div class="slots">';
+r.slots.forEach((s,j)=>{const active=s.id!==null,charging=s.gain>0,completed=active&&s.remaining_before<=1e-12;
+h+='<div class="slot '+(charging?"active":"")+'"><div class="slot-title"><span>Point '+(j+1)+(active?" · "+esc(s.id):"")+'</span><span class="pill '+(active&&!charging&&!completed?"wait":"")+'">'+(!active?"Vacant":completed?"Target reached":charging?"Charging":"Waiting")+'</span></div>';
+if(active){h+='<div class="chargebar" role="progressbar" aria-label="Battery state of charge" aria-valuenow="'+Math.round(s.soc*100)+'"><i style="width:'+Math.max(0,Math.min(100,s.soc*100))+'%"></i></div><div class="slot-info">SoC '+fmt(s.soc*100,0)+'% → target '+fmt(s.target*100,0)+'% · leaves '+hour(s.departure_step)+'<br>Demand '+fmt(s.remaining_before)+' → '+fmt(s.remaining_after)+' kWh<br>Command '+fmt(s.requested,1)+' kW · delivered '+fmt(s.gain)+' kWh'+(s.departed?'<br><strong>Departs at interval end</strong>':'')+'</div>';}
+else{h+='<div class="slot-info" style="padding-top:16px">No vehicle connected<br>Command 0 kW · delivered 0 kWh</div>';}h+='</div>';});
+h+='</div>';
+const events=r.arrivals_next.map(([j,v])=>"Arrival "+v+" → point "+(j+1)).concat(r.rejected_next.map(v=>"Rejected "+v),r.slots.filter(s=>s.departed).map(s=>"Departure "+s.id));
+h+='<div class="events"><strong>At '+hour(t+1)+'</strong> · '+(events.length?events.map(esc).join(" · "):"No arrival, rejection or departure")+'<br>Interval bill '+fmt(r.bill_interval)+' CU · reward '+fmt(r.reward_interval)+' CU · delivered '+fmt(r.gain)+' kWh</div>';
+h+='<details><summary>Action '+r.action+' · '+r.feasible+' feasible joint commands</summary><p>Commands in kW: '+esc("("+r.commands.join(", ")+")")+'. Only live masked IDs can be chosen.</p><div class="feasible-content">'+r.feasible_ids.map(i=>i+": "+actionTuple(i,cfg.num_chargers,cfg.power_levels_kw)).map(esc).join(" · ")+'</div></details>';
+el.innerHTML=h;
+}
+function seriesChart(el,series,limit,max,height,yunit){
+const left=52,right=18,width=900-left-right,top=15,bottom=height-30;const X=s=>left+width*s/96,Y=v=>bottom-(bottom-top)*v/(max||1);let h="";
+for(let j=0;j<=4;j++){const v=max*j/4;h+='<line x1="'+left+'" x2="'+(left+width)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e0eae7"/><text x="'+(left-7)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="10" fill="#617476">'+fmt(v,yunit==="kW"?1:2)+'</text>';}
+[0,24,48,72,96].forEach(s=>{h+='<text x="'+X(s)+'" y="'+(bottom+18)+'" text-anchor="middle" font-size="10" fill="#617476">'+hour(s)+'</text>';});
+if(limit!==null)h+='<line x1="'+left+'" x2="'+(left+width)+'" y1="'+Y(limit)+'" y2="'+Y(limit)+'" stroke="#98600a" stroke-width="1.7" stroke-dasharray="7 4"/>';
+series.forEach(([values,color])=>{let d="";values.forEach((v,j)=>{d+=(j===0?"M":"L")+X(j)+","+Y(v)+" L"+X(j+1)+","+Y(v)+" ";});h+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linejoin="round" />';});
+h+='<rect x="'+X(t)+'" y="'+top+'" width="'+(width/96)+'" height="'+(bottom-top)+'" fill="#193d38" opacity=".14"/><line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+top+'" y2="'+bottom+'" stroke="#193d38" stroke-dasharray="3 3"/>';el.innerHTML=h;
+}
+function comparison(a,b){const ta=a.intervals[t].totals,tb=b.intervals[t].totals,final=t===95;
+const defs=[["Electricity bill (CU)","bill",2],["Cumulative reward (CU)","reward",2],["Delivered battery energy (kWh)","delivered",2],["Departed admitted shortage (kWh)","shortage",2],["Rejected demand (kWh)","rejected_demand",2],["Offered sessions","offered",0],["Completed at departure","completed",0],["Departed sessions","departed",0],["Rejected sessions","rejected",0],["Grid capacity violations","violations",0]];
+const rows=defs.map(([l,k,n])=>[l,ta[k],tb[k],n]);
+rows.push(["Delivered / offered demand (%)",pct(ta.delivered,ta.demand),pct(tb.delivered,tb.demand),1],["Completed / offered sessions (%)",pct(ta.completed,ta.offered),pct(tb.completed,tb.offered),1]);
+if(final)rows.push(["All-offer shortage (kWh)",ta.demand-ta.delivered,tb.demand-tb.delivered,2],["Missed or rejected sessions",ta.offered-ta.completed,tb.offered-tb.completed,0]);
+E("comparison").innerHTML=rows.map(([l,x,y,n])=>"<tr><td>"+esc(l)+"</td><td>"+fmt(x,n)+"</td><td>"+fmt(y,n)+"</td><td>"+fmt(x===null||y===null?null:x-y,n)+"</td></tr>").join("");
+E("metricHeading").textContent=final?"Final matched-day measures":"Measures at "+hour(t+1);
+E("serviceNote").textContent=final?"All offers include rejected vehicles. Compare cost together with energy, completion and shortage. This single day is a demonstration, not aggregate test evidence.":"Cumulative values include boundary events. Pending vehicles are not failed sessions; the final all-offer shortage is shown only after the last interval.";
+E("finalSessions").classList.toggle("hidden",!final);
+if(final){const bm=new Map(b.sessions.map(s=>[s.vehicle_id,s]));E("sessions").innerHTML=a.sessions.map(s=>{const z=bm.get(s.vehicle_id);return "<tr><td>"+esc(s.vehicle_id)+"</td><td>"+hour(s.arrival_step)+"</td><td>"+hour(s.departure_step)+"</td><td>"+fmt(s.requested_kwh)+"</td><td>"+fmt(s.delivered_kwh)+"</td><td>"+fmt(z.delivered_kwh)+"</td><td>"+esc(s.outcome)+"</td><td>"+esc(z.outcome)+"</td></tr>";}).join("");}
+}
+function render(){const g=group(),cfg=g.config,a=g.policies[E("a").value],b=g.policies[E("b").value],r=a.intervals[t];E("clock").textContent=hour(t)+" – "+hour(t+1);E("stepLabel").textContent=(t+1)+" / 96";E("step").value=t;E("prev").disabled=t===0;E("next").disabled=t===95;E("shared").textContent="Seed "+D.scenarios[E("scenario").value].seed+" · shared inputs";E("conditions").innerHTML=meter("Grid cap (kW)",fmt(cfg.grid_capacity_kw,1))+meter("Tariff (CU/grid kWh)",fmt(r.price))+meter("Decision interval",cfg.step_minutes+" min")+meter("Demand multiplier",D.scenarios[E("scenario").value].multiplier+"×");panel(E("panelA"),E("a").value,a,cfg);panel(E("panelB"),E("b").value,b,cfg);E("thA").textContent=name(E("a").value);E("thB").textContent=name(E("b").value);comparison(a,b);
+seriesChart(E("powerchart"),[[a.intervals.slice(0,t+1).map(x=>x.average),"#087d66"],[b.intervals.slice(0,t+1).map(x=>x.average),"#2756a8"]],cfg.grid_capacity_kw,cfg.grid_capacity_kw,180,"kW");
+const prices=a.intervals.map(x=>x.price);seriesChart(E("pricechart"),[[prices,"#536a76"]],null,Math.max(...prices)*1.1,140,"CU");
+E("fingerprint").textContent="Input fingerprint "+g.inputs_sha256.slice(0,16)+".";
+const warn=D.baselines_only?"Baseline-only preview: frozen models were not loaded.":cfg.num_chargers===1?"One charging point: baseline controllers only. The matched C01 frozen catalogue covers 2, 3 and 6 points.":"";
+E("modeAlert").classList.toggle("hidden",!warn);E("modeAlert").textContent=warn;
+if(t===95)stop();}
+E("scenario").onchange=E("size").onchange=()=>{stop();policies();t=0;render();};E("a").onchange=E("b").onchange=()=>{stop();render();};E("reset").onclick=reset;E("prev").onclick=()=>{stop();t=Math.max(0,t-1);render()};E("next").onclick=()=>{stop();t=Math.min(95,t+1);render()};E("step").oninput=()=>{stop();t=Number(E("step").value);render()};E("play").onclick=()=>{if(timer!==null){stop();return;}if(t===95)t=0;render();E("play").textContent="Ⅱ Pause";timer=setInterval(()=>{t=Math.min(95,t+1);render()},240);};
+E("export").onclick=()=>{const g=group(),a=E("a").value,b=E("b").value;const out={schema:D.schema,scope:"development-only illustrative replay",environment:D.environment,approved_model_lock:D.approved_model_lock,scenario:E("scenario").value,scenario_metadata:{seed:D.scenarios[E("scenario").value].seed,multiplier:D.scenarios[E("scenario").value].multiplier},config:g.config,inputs_sha256:g.inputs_sha256,controller_a:{name:a,...g.policies[a]},controller_b:{name:b,...g.policies[b]}};const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));const anchor=document.createElement("a");anchor.href=url;anchor.download="phase7_development_replay.json";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};policies();render();
+</script>
+</body></html>

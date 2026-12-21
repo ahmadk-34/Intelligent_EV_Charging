@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import math
+import platform
 from pathlib import Path
 from typing import Any
 
@@ -17,7 +18,11 @@ except ModuleNotFoundError as exc:
         raise
     torch = None
 
-LOCK = Path("requirements-torch-macos-arm64.txt")
+LOCK = Path(
+    "requirements-torch-linux-x86_64.txt"
+    if platform.system() == "Linux" and platform.machine() == "x86_64"
+    else "requirements-torch-macos-arm64.txt"
+)
 SEED = 5402
 CPU64 = 1e-12
 FLOAT32 = 1e-5

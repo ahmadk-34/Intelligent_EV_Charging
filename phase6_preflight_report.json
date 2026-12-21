@@ -1,0 +1,1251 @@
+{
+  "scope": "Phase 5 nominal confirmation only; no reserved scenarios",
+  "anchors": {
+    "selection": "323a8a6744e8d92b6e8059fd2b01cd8812bbfe5c72dc437f7f6cde3459cb3b0a",
+    "confirmation": "58fcd2fd3d2ee82b2c03a7e2f48fe466296fbf6150d1b7c8eb4431a2c0d05587",
+    "outcomes": "faa8b9c5b7fad7759693d8e5ef2188cb5f5cb898dd89d8f2f673692bac3f49ce"
+  },
+  "models": [
+    {
+      "name": "confirm-dqn-C01-1-0",
+      "sha256": "181ca5a38b8420f356a9a96a78e44bf4a1f3cd9273ebb4332bc2df19f8c899ea",
+      "manifest": "48ac084e64d7a1a23831ff4bea9f91705d54b30a736e465169aa7a7b090aec1c",
+      "evaluation_seed": 8263685543340879165,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 1,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 200,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-1-2",
+      "sha256": "7f1f4c939afc5463b4f1eb771f62920f748d5a366ce75de6f23cd07d4d85203a",
+      "manifest": "35010cbcf7b75e4ee78b81e389683178b901e8768466bf86356498c5a7171cbf",
+      "evaluation_seed": 4950200315529665445,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 1,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 202,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-1-3",
+      "sha256": "24a9c3e7be1a9269d4dd0dd168f625594bed8ff1ab9215ea5ba6f72201acadff",
+      "manifest": "fac18bc4031f5e852d566aa4ec38681735bf9854b6ee0d8468acf4ca52d5f7ec",
+      "evaluation_seed": 5592592414350828421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 1,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 203,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-1-4",
+      "sha256": "590721bf356dcaeae9200034d5e016a862007a8b9be93cb90667145038cb87b3",
+      "manifest": "18cdd517aba1ddb91e104d84290c026d6d6b6c77769b0ed3ba362307ac8c111f",
+      "evaluation_seed": 5405245588023460821,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 1,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 204,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-2-0",
+      "sha256": "94fe5efd090df9314919ff933abfe73e61553e316936644881b4c1b03a032072",
+      "manifest": "d62b1ab8d1ee7b55e7517ca1f5650e2d655406461c83c8638edcb7893180ad1a",
+      "evaluation_seed": 8263685543340879165,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 200,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-2-1",
+      "sha256": "e047211ea14aaaacf3a78eceadb41435c6b708547e49105a7d20a06a58c7db10",
+      "manifest": "4b2a67f15f3ba42b0917098a6411e1abf608914dfc6233779fe9cd01fdcb630a",
+      "evaluation_seed": 7788374085062843421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 201,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-2-2",
+      "sha256": "ab3435e68b5669a171a509fb8f60847c68dd68928bf6d279ddcbc5fc418e6d33",
+      "manifest": "6b06e6bab6dad4fbb316eb1f47830b4b94cae4080b82f91f38e7695166cce495",
+      "evaluation_seed": 4950200315529665445,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 202,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-2-3",
+      "sha256": "8eabf9c5c1263b219262b68df78f9679665e3b5111eb892153b1d6208af36424",
+      "manifest": "99814d88f3527d983732f0f94d02d857b87e668a18efa5bebd302d0a10c7f72a",
+      "evaluation_seed": 5592592414350828421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 203,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-2-4",
+      "sha256": "18fe2cc01d85f7e903e577453ab7183c3322e7e816a41ddb99a70eb9b2786013",
+      "manifest": "77431cafb1cac1e6ec9682551b46b31c574e7461d1abac4efe965d174ba3b10c",
+      "evaluation_seed": 5405245588023460821,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 204,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-3-0",
+      "sha256": "2ba277621d3751f59cc683806ecda752af87da8aa158108e5121650446c942ba",
+      "manifest": "a9fa91b54bf2fd22d7ff892876d3c211eefcb354981142f02a1c9d819306dfb5",
+      "evaluation_seed": 8263685543340879165,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 200,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-3-1",
+      "sha256": "3d63d1149ce58111afc747703ef9841d1133f20e5efce383b4588abc97ac5eeb",
+      "manifest": "116e722bf23185986f533f63983cdb11fef3fb51535d49e98b16d590743e79f8",
+      "evaluation_seed": 7788374085062843421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 201,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-3-2",
+      "sha256": "66ee1cbee9b19ec129a4c7538d273839a5ac3fe775b5564770cba9911be5d30d",
+      "manifest": "ee1a1790b0aec97377150cb720dcd91a639bedb84438ec211979e37249ce878a",
+      "evaluation_seed": 4950200315529665445,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 202,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-3-3",
+      "sha256": "bc118654db1087c15be7898d4aa1db25ef3d5db17a49ae315705929142df2fed",
+      "manifest": "d5b5b4fa25c3b0500c8d219e07773436eb597399c95880bc3b10a7cc2af03085",
+      "evaluation_seed": 5592592414350828421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 203,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-3-4",
+      "sha256": "82a51b788a48e75b15b0c887da06c21f504d6c3ff2179c721d3602dabe9fdebb",
+      "manifest": "fc1d13770bc2002647989ba6609886b54e6cd3b602673c6c35fd6abda5492c57",
+      "evaluation_seed": 5405245588023460821,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 204,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-6-0",
+      "sha256": "57aefcb13c6f5b825cc41adb63060f5ac8b01d947b13dd14fa75004821c7a97e",
+      "manifest": "0cced493fbf790f0c1d23b9494f92e81452043f290aa8cb331160ab284db8a30",
+      "evaluation_seed": 8263685543340879165,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 200,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-6-1",
+      "sha256": "fc3ff2d811979b981ea2ec8cacc7c093a9b2523680777c5c02fe05df03533b7e",
+      "manifest": "1005e215bbeaf21b4e54948858bdbd5d32f4501e0343d5ff98f5b39ada4023ea",
+      "evaluation_seed": 7788374085062843421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 201,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-6-2",
+      "sha256": "43d12c6a6dba998755d50702f8da5fa23a2794f330bcc37da22f579d3f7df578",
+      "manifest": "b091ddcf64e20f7cff7b77d66bff14f439da2fb9b1a58662cbe9022bc2529655",
+      "evaluation_seed": 4950200315529665445,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 202,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-6-3",
+      "sha256": "1a7e6a69a7e50395febf3dd2ebf936420f42333746020db366178a5496495319",
+      "manifest": "83e0b565f134b8d51c7d43d1de38b1d9c28c4dc95ce360fb481cf0515163af21",
+      "evaluation_seed": 5592592414350828421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 203,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-dqn-C01-6-4",
+      "sha256": "5f5ebcfb845eed3c58b6ebc2d464738112bad3bec927cdd39f281345dc180846",
+      "manifest": "6761d4deed1476c3b1458ecb510964caf1614ac586d7f835a5e7c603a67ac068",
+      "evaluation_seed": 5405245588023460821,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 204,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-1-0",
+      "sha256": "33e59a98b42e21b2fefc123626a6c80b0d3f49ed4152d2640757c4ab0c1dc1f3",
+      "manifest": "ead768e253b7b4be62ee60e5676333ff8627d0f18f4414f8e0b8e544a819b368",
+      "evaluation_seed": 8263685543340879165,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 1,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 200,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-1-1",
+      "sha256": "14c9232901636fcbd5205082730338f4efdf62c2a256ab8fbae793b9a2b69180",
+      "manifest": "f0b1ea9511e91ecf78e569b6adf9301c6611f067e5de21434d1a21c3b0f2a362",
+      "evaluation_seed": 7788374085062843421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 1,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 201,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-1-2",
+      "sha256": "5143ab155c5239d3e3ef075237a8baa79f41018ab593445cee7eaa4da320be3a",
+      "manifest": "338c738a147d38ba717eacbb1daa4177b265897621e4f32c39c49464175188cc",
+      "evaluation_seed": 4950200315529665445,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 1,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 202,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-1-3",
+      "sha256": "ebd7922e5830c31bb56bf41c1fb582252b06536134fa7fcedfcb9013ad1edaac",
+      "manifest": "1f98ed87ea8a996763db76a3214224c34fd48cb17cffb1e1f83c5313a83d6f73",
+      "evaluation_seed": 5592592414350828421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 1,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 203,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-1-4",
+      "sha256": "ac54c1da8cf2adf077ba7e4ff75ad780fb4992b710d99d7f24752647e9030265",
+      "manifest": "b3515233422e5ddafee723497f4b21e11d5456f1ce4b94d8afa8485c157fab19",
+      "evaluation_seed": 5405245588023460821,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 1,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 204,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-2-0",
+      "sha256": "dd21a95f059a6ff0eb97aec0485bb1f207b8d2bea6a991bbef69a4294c42c48e",
+      "manifest": "e15c0df80ebaa77866d808e5dd2a545b4e068eab84bdcfa32716f30f2164a629",
+      "evaluation_seed": 8263685543340879165,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 200,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-2-1",
+      "sha256": "7bc1e91ebd34dc0c315bd100a2c3d4cad5379afffaad3d10735b8dc280cd7afe",
+      "manifest": "28675fc5d8e01325f67a38bdc4d6a44284d5ecb37d3aba13f01242c38ebd98f7",
+      "evaluation_seed": 7788374085062843421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 201,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-2-2",
+      "sha256": "04ade85f30f099425112487f9af2c9f039ae91913c564546cb7b92ada703891b",
+      "manifest": "ce1e9f7c53b3acf3137fed45e6ffd9b04ae4b07da134f757c9c7e0bbcb6f0624",
+      "evaluation_seed": 4950200315529665445,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 202,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-2-3",
+      "sha256": "d2492f63fd4421b10cf6b8647337c58b112fe164038c7ad9c63e34e7b9d9b61e",
+      "manifest": "d61a4f56076558d85987b3ed6e1a601a0f18eca1831a282efdddff67e2fc4013",
+      "evaluation_seed": 5592592414350828421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 203,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-2-4",
+      "sha256": "fc567b70a912a77cca17ee433655ea1b1667457fdbe6bb9fe217f067070143b3",
+      "manifest": "e2312ad3a5e3f96a1ecd0eec516cbe6b51d997df695bde1479e2cc326c623957",
+      "evaluation_seed": 5405245588023460821,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 2,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 204,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-3-0",
+      "sha256": "7ed057877ea47ecbd76b331fabf66c9cc966798c1358ce0df0bfb746491c1002",
+      "manifest": "9985d34768219c5a187905b367285f7e5a1fd6f563302537fb5390c832a1d07c",
+      "evaluation_seed": 8263685543340879165,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 200,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-3-1",
+      "sha256": "cecd791f36bfef544db8b5a77faa81ddab218296c10924ba117320d9b40153c8",
+      "manifest": "a7c364624e7a24fb7fd1ff638b00d09fea181e85837b3ed265edf6d9868957e1",
+      "evaluation_seed": 7788374085062843421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 201,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-3-2",
+      "sha256": "9c233956c223c353b8e956bfc1b9a2d7186c476508091870f55934cb89360e88",
+      "manifest": "e4d7f09ea3c4aa34c55ece0a01917baf2f6e2650a33ae17dbbcd35b21f6cb73d",
+      "evaluation_seed": 4950200315529665445,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 202,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-3-3",
+      "sha256": "c3cbb512169bead63fd9ee91e1b33228bf0c89e6f8669b3d67ae9638986b5a04",
+      "manifest": "5f5c29aa2c6c997ce6e2a6cbe950566bc27ed0a2dfd4e18d176f712f2d1e4185",
+      "evaluation_seed": 5592592414350828421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 203,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-3-4",
+      "sha256": "f152514d572ddc72c3eb2f512e43f393bc3acee71d9bd675a27fd4d0f4c0ab90",
+      "manifest": "52d8ec66b2dc4f726a2c7378afc85adb789d62f30210c6df079d3fa3033d923d",
+      "evaluation_seed": 5405245588023460821,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 3,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 204,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-6-0",
+      "sha256": "089c2d38c8c52a2162982190448c771cba99e9022c003d7f2a02b4a32f369ee4",
+      "manifest": "f19ceaad6a740e17b088548d1d4b52d5f7718f34b22435704b2961d75c74fb4d",
+      "evaluation_seed": 8263685543340879165,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 200,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-6-1",
+      "sha256": "e90bd40dca86ac31ddbff35458680cc2d84962640beefee3f48e07e55ab9b45b",
+      "manifest": "46de88e3915487868f3cd1f31cbd3b057be283eb197babf6a7009b35f71f4639",
+      "evaluation_seed": 7788374085062843421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 201,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-6-2",
+      "sha256": "1275d94237c5433175cf0a72e74168286dcc2b0c398a6c512dde8b4db4dc4ce4",
+      "manifest": "133af0688560d40f576eb3a0ab0a77b5e788ada7e647bc7bd67e4e3102094410",
+      "evaluation_seed": 4950200315529665445,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 202,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-6-3",
+      "sha256": "dcf7540eaa28b7101b17d6fcc6f0373cc2062791e44b28f7043f40726706eb1e",
+      "manifest": "5fb235341588a49b98bdff6d8eaee9f692968edeb4f517ea22b987babdeaae15",
+      "evaluation_seed": 5592592414350828421,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 203,
+        "sync": 8,
+        "warmup": 32
+      }
+    },
+    {
+      "name": "confirm-double_dqn-C01-6-4",
+      "sha256": "495e97b4d6dabbaa6e093722b95341e720e1d04466f21b79cdc33a8c9ec1b8eb",
+      "manifest": "b815276f9548af25a231d5e4b2d2028be189a836827d1507c76612a319f5f067",
+      "evaluation_seed": 5405245588023460821,
+      "config": {
+        "activation": "relu",
+        "batch": 16,
+        "capacity": 512,
+        "chargers": 6,
+        "decay_decisions": 192,
+        "exploration": {
+          "floor": 0.1,
+          "kind": "linear",
+          "retention": null,
+          "start": 0.8
+        },
+        "frequency": 4,
+        "hidden": [
+          128,
+          128
+        ],
+        "huber_delta": 1.0,
+        "learning_rate": 0.0003,
+        "master": 5707,
+        "optimizer": "adam",
+        "run": 204,
+        "sync": 8,
+        "warmup": 32
+      }
+    }
+  ],
+  "historical_failed": [
+    "confirm-dqn-C01-1-1"
+  ],
+  "baseline_hashes": {
+    "2": "f7b5c8344749e7fa2ab00bc2f231332889589a12a59687a16368e17a01bba587",
+    "3": "bf0cbdb09ace49a79416295e904bd3122b2e784d99c54d1aeaeaa43cf0d678ad",
+    "6": "d8b7eeb25c77f973ce39e424161be864ffe45f7006c25a7851982e748bdb8d1a"
+  },
+  "development_precision": {
+    "return_CU": {
+      "point": -60.42707860792829,
+      "low": -78.70954139391911,
+      "high": -44.103162297283454
+    },
+    "bill_CU": {
+      "point": -11.397725318924598,
+      "low": -15.083275426271266,
+      "high": -8.028482120394665
+    },
+    "unserved_kWh": {
+      "point": 14.364960785370576,
+      "low": 10.401359216026302,
+      "high": 18.766182738923693
+    },
+    "missed_sessions": {
+      "point": 0.2618055555555555,
+      "low": 0.13836805555555556,
+      "high": 0.39045138888888925
+    }
+  },
+  "bootstrap_repeats": 2000,
+  "bootstrap_seed": 61001
+}

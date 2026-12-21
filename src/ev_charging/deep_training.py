@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import platform
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from hashlib import sha256
@@ -23,7 +24,11 @@ from ev_charging.evaluation.deep_frozen import FrozenPolicy, evaluate
 from ev_charging.training import Exploration
 
 LEARNERS = {"dqn": DQN, "double_dqn": DoubleDQN}
-LOCK = Path("requirements-torch-macos-arm64.txt")
+LOCK = Path(
+    "requirements-torch-linux-x86_64.txt"
+    if platform.system() == "Linux" and platform.machine() == "x86_64"
+    else "requirements-torch-macos-arm64.txt"
+)
 ENTRY = "experiments.run_deep_pilot"
 
 
